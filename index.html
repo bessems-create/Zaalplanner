@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaalindeling handbal</title>
+<meta name="claude:search" content="Planner voor de zaalindeling en trainingstijden van een handbalvereniging. Je voert teams, trainingen, zaaldelen, beschikbaarheid en trainers in, en de planner deelt de week automatisch in zonder dubbele boekingen en met rustdagen. Het rooster staat in een gekleurd raster per dag en zaaldeel, met een overzicht per team, trainers, bewaarde varianten om te vergelijken, een controlelijst en export naar Excel of CSV. Ook wel trainingsrooster, zaalrooster of sporthalplanning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style id="css">
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000000);--card:light-dark(#ffffff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989d);--sep:light-dark(rgba(60,60,67,.15),rgba(84,84,88,.55));--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));--fill2:light-dark(rgba(118,118,128,.2),rgba(118,118,128,.34));--blue:light-dark(#007aff,#0a84ff);--red:light-dark(#ff3b30,#ff453a);--orange:light-dark(#ff9500,#ff9f0a);--green:light-dark(#34c759,#30d158);--glass:light-dark(rgba(242,242,247,.82),rgba(0,0,0,.75));--sideb:light-dark(rgba(232,232,237,.72),rgba(28,28,30,.8));--segsel:light-dark(#ffffff,#636366);--hov:light-dark(rgba(0,0,0,.022),rgba(255,255,255,.035));--sh:0 1px 2px rgba(0,0,0,.04),0 1px 1px rgba(0,0,0,.03);--coral:var(--red);--warn:var(--orange);--brand:var(--blue);--soft:var(--fill);--line:var(--sep)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text",Inter,"Helvetica Neue",system-ui,sans-serif;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;accent-color:var(--blue);overflow-x:clip}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--sideb);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-right:1px solid var(--sep);padding:20px 12px;display:flex;flex-direction:column;gap:2px;z-index:6}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 20px;font-weight:700;font-size:17px;letter-spacing:-.02em}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(150deg,#5ac8fa,#007aff);color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,122,255,.3)}
+.logo .ic{width:20px;height:20px}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side a{position:relative;display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;font-size:14.5px}
+.side a .ic{color:var(--blue);width:20px;height:20px}
+.side a:hover{background:var(--fill)}
+.side a[aria-current]{background:var(--blue);color:#fff}
+.side a[aria-current] .ic{color:#fff}
+.cnt{margin-left:auto;font-size:12.5px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+a[aria-current] .cnt{color:#ffffffd0}
+.cnt.r{background:var(--red);color:#fff!important;border-radius:10px;padding:0 7px;line-height:19px;font-weight:600}
+.side .foot{margin-top:auto;padding:8px 10px;font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:7px}
+.dotw,.dotg{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}.dotg{background:var(--green)}
+.mc{min-width:0}
+.hdr{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:16px 32px 12px;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px)}
+.hdr .ttl{margin-right:auto;min-width:0}
+.hdr h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.025em;margin:0}
+.hdr .st{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .m{display:none}
+.acts{display:flex;gap:8px;align-items:center;flex:none}
+main{padding:8px 32px 64px;max-width:1500px}
+h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0}
+.gh{font-size:12.5px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:28px 16px 7px;display:flex;gap:8px;align-items:center}
+.gf{font-size:13px;color:var(--mute);margin:7px 16px 0;line-height:1.4}
+table.avt{border-collapse:collapse;width:100%;font-size:14px}
+table.avt th,table.avt td{padding:10px 8px;border-bottom:1px solid var(--sep);text-align:left;vertical-align:top}
+table.avt tr:last-child>*{border-bottom:0}
+table.avt thead th{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;padding-top:12px}
+table.avt tbody th{min-width:150px;font-weight:400;padding-left:16px}
+table.avt tbody th b{display:block;font-weight:600}
+table.avt tbody th span{display:block;font-size:12.5px;color:var(--mute)}
+table.avt tbody th .lk{font-size:12.5px;padding:0;margin-top:4px;min-height:0}
+.avr{display:flex;align-items:center;gap:3px;white-space:nowrap}
+.avr select{padding:5px 22px 5px 8px;font-size:13.5px;min-width:0;width:auto}
+.avr.cl select{color:var(--red)}
+.avo{font-size:12px;color:var(--orange);margin-top:3px}
+details.mini[data-mk="avgrid"]:not([open])+.avgw{display:none}
+.grp,.card{background:var(--card);border-radius:12px;box-shadow:var(--sh)}
+.card{padding:18px 20px;margin-bottom:20px}
+.card.flush{padding:0;overflow:hidden}
+.card h3{font-size:17px;font-weight:600;margin:0 0 4px;letter-spacing:-.015em}
+.cell{position:relative;display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:46px}
+.cell+.cell::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--sep)}
+.cell .k{flex:1;min-width:0;display:flex;align-items:center;gap:9px}
+.cell .k small{display:block;font-size:12.5px;color:var(--mute)}
+.cell .k .ic{color:var(--blue);vertical-align:-4px;margin-right:6px}
+.cell.avd{flex-wrap:wrap}.cell.avd select{width:118px}.cell.avd.off .k{color:var(--mute)}
+.cell .k>span>.dot{margin-right:9px;vertical-align:-1px}
+.cell .v{color:var(--mute);text-align:right}
+.cell>select,.cell>input:not([type]),.cell>input[type=text]{width:min(270px,58%)}
+label.cell{cursor:pointer}
+.cell.wrap{flex-wrap:wrap;padding-block:10px}
+button{font:inherit;font-size:14.5px;font-weight:500;border:0;border-radius:9px;padding:6px 14px;min-height:34px;background:var(--fill);color:var(--blue);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .15s,opacity .15s}
+button:hover{background:var(--fill2)}
+button:active{opacity:.6}
+button.pri{background:var(--blue);color:#fff;font-weight:600}
+button.pri:hover{background:color-mix(in srgb,var(--blue) 86%,#000)}
+button.dst{color:var(--red)}
+button.plain{background:none}
+button.plain:hover{background:var(--fill)}
+button.sm{min-height:30px;padding:4px 11px;font-size:14px;border-radius:8px}
+button.ib{width:34px;padding:0}
+button.sm.ib{width:30px}
+button.lk{background:none;padding:0;min-height:0;color:var(--blue);font-weight:500;text-align:left;white-space:normal;display:inline;border-radius:4px}
+button.lk:hover{text-decoration:underline}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:15px;border:0;border-radius:8px;background:var(--fill);color:var(--ink);padding:6px 10px;min-height:34px}
+select{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238e8e93' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;cursor:pointer;text-overflow:ellipsis}
+select:disabled{opacity:.45;cursor:default}
+input::placeholder{color:var(--mute)}
+input[type=color]{width:46px;height:30px;padding:3px;border-radius:8px;cursor:pointer;min-height:0}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:6px}input[type=color]::-moz-color-swatch{border:0;border-radius:6px}
+input[type=number]{width:96px}
+input[type=search]{-webkit-appearance:none;appearance:none}
+input[type=checkbox]{width:20px;height:20px;margin:0;cursor:pointer;min-height:0}
+input.tg{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:var(--fill2);position:relative;transition:background .2s;flex:none;padding:0}
+input.tg::before{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .2s}
+input.tg:checked{background:var(--green)}
+input.tg:checked::before{transform:translateX(20px)}
+.pills{display:flex;flex-wrap:wrap;gap:7px;padding:2px 0}
+.pill{position:relative;display:inline-flex;align-items:center;gap:7px;padding:5px 13px;min-height:32px;border-radius:999px;background:var(--fill);font-size:14px;cursor:pointer;user-select:none;transition:background .15s,color .15s}
+.pill:hover{background:var(--fill2)}
+.pill input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pill:has(input:checked){background:var(--blue);color:#fff}
+.pills.no .pill:has(input:checked){background:var(--red);text-decoration:line-through}
+.pill:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.pill .dot{width:9px;height:9px}
+.pill:has(input:checked) .dot{box-shadow:0 0 0 1.5px #fff}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 16px}
+.seg{display:inline-flex;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
+.seg button{background:none;color:var(--ink);min-height:28px;padding:3px 18px;border-radius:7px;font-size:13.5px}
+.seg button[aria-pressed=true]{background:var(--segsel);box-shadow:0 1px 3px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04);font-weight:600}
+.md{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start}
+.mcol{position:sticky;top:84px;background:var(--card);border-radius:12px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 100px)}
+.lh{display:flex;gap:8px;padding:10px;border-bottom:1px solid var(--sep)}
+.srch{flex:1;position:relative;display:flex}
+.srch .ic{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--mute);width:16px;height:16px;pointer-events:none}
+.srch input{width:100%;padding-left:31px}
+.list{overflow:auto;padding:6px}
+.li{width:100%;justify-content:flex-start;text-align:left;background:none;color:var(--ink);font-weight:400;padding:6px 10px;gap:11px;min-height:50px;border-radius:9px}
+.li:hover{background:var(--fill)}
+.li[aria-current]{background:var(--blue);color:#fff}
+.li .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.li .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .s{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li[aria-current] .s{color:#ffffffc8}
+.li[aria-current] .dot{box-shadow:0 0 0 2px #fff}
+.bdg{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.li[aria-current] .bdg{background:#fff}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#a8acb6,#858993);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;flex:none;letter-spacing:0}
+.addf{display:flex;gap:8px;flex:1}.addf input{flex:1;width:100%}
+.det{min-width:0;max-width:780px}
+.dhead{display:flex;align-items:center;gap:16px;padding:4px 4px 0}
+.big{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:600;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.dhead .tx{flex:1;min-width:0}
+.dhead h2{font-size:26px;letter-spacing:-.025em;overflow-wrap:anywhere}
+.dhead .s{color:var(--mute);font-size:14px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.tag.g{background:color-mix(in srgb,var(--green) 16%,transparent);color:light-dark(#248a3d,#30d158)}
+.tag.o{background:color-mix(in srgb,var(--orange) 18%,transparent);color:light-dark(#c93400,#ff9f0a)}
+.tag.r{background:color-mix(in srgb,var(--red) 14%,transparent);color:light-dark(#d70015,#ff453a)}
+.tag.b{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.dfoot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:26px}
+.ses{display:block;padding:12px 16px 10px}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sh .tx{flex:1;min-width:0}
+.sh b{font-weight:600}
+.sh .tx span{color:var(--mute);font-size:13.5px;margin-left:6px}
+.fls{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute);font-weight:500}
+.fl>select,.fl>input{width:100%;color:var(--ink)}
+details.mini{margin-top:6px}
+details.mini>summary{cursor:pointer;font-size:14px;color:var(--blue);list-style:none;display:inline-flex;align-items:center;gap:4px;min-height:30px}
+details.mini>summary::-webkit-details-marker{display:none}
+details.mini>summary::before{content:"";width:6px;height:6px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(-45deg);margin:0 5px 0 2px;transition:transform .2s}
+details.mini[open]>summary::before{transform:rotate(45deg)}
+details.mini>summary b{color:var(--mute);font-weight:400}
+.mbody{padding:8px 0 4px;display:grid;gap:10px}
+.cell.adds{flex-wrap:wrap;gap:8px;padding-block:12px}
+.sub2{font-size:12px;color:var(--mute);font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:4px 0 20px}
+.tile{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:var(--sh);color:inherit;text-decoration:none;display:block}
+a.tile:hover{background:light-dark(#fafafa,#232325)}
+.tile b{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--mute)}
+.tile.r b{color:var(--red)}.tile.o b{color:var(--orange)}.tile.g b{color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{border-radius:999px}
+.foot{font-size:13px;color:var(--mute);margin:10px 4px 0}
+table.grid{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:12.5px;width:100%;min-width:1000px}
+.grid col.cd{width:100px}.grid col.cp{width:56px}
+.grid th,.grid td{height:32px;padding:0;white-space:nowrap;overflow:hidden;text-align:left;border-bottom:1px solid var(--sep)}
+.grid thead th{position:sticky;top:0;background:var(--card);font-weight:500;color:var(--mute);font-size:11.5px;overflow:visible;padding:10px 0 6px 4px;height:auto;z-index:1;font-variant-numeric:tabular-nums}
+.grid td.hr,.grid thead th.hr{border-left:1px solid var(--sep)}
+.grid .dn{font-weight:600;vertical-align:top;padding:8px 0 0 16px;font-size:13.5px}
+.grid .pn{color:var(--mute);font-weight:500;padding:0 8px;font-size:12px}
+.grid tbody tr:last-child>*{border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.grid tbody:last-child tr:last-child>*{border-bottom:0}
+.grid td.x{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--red) 16%,transparent) 0 3px,transparent 3px 7px)}
+.grid td.b{padding:3px 2px;cursor:pointer}
+.ev{height:26px;border-radius:6px;padding:0 8px;display:flex;align-items:center;gap:5px;font-weight:600;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);transition:transform .12s,box-shadow .12s}
+.ev .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td.b:hover .ev{transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.ev.er{box-shadow:0 0 0 2px var(--red)}
+.ev.wa{box-shadow:inset 0 -3px 0 var(--orange)}
+.pin{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none;opacity:.85}
+.grid td.av{cursor:pointer;user-select:none;touch-action:none}
+.grid td.av:hover{background:var(--fill)}
+.grid td.av.x{background:color-mix(in srgb,var(--red) 72%,transparent)}
+.grid td.av.x:hover{background:var(--red)}
+table.lst{border-collapse:collapse;width:100%;font-size:14px}
+.lst th,.lst td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--sep)}
+.lst tbody tr:last-child td{border-bottom:0}
+.lst th{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.lst tbody tr:hover{background:var(--hov)}
+.lst.mx td,.lst.mx th{text-align:center;padding:9px 10px;vertical-align:middle}
+.lst.mx td:first-child,.lst.mx th:first-child{text-align:left}
+.lst.mx th{text-transform:none;letter-spacing:0;font-size:12.5px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:8px;flex:none}
+.mute{color:var(--mute)}
+.scroll{overflow-x:auto}
+.note{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:12px;background:color-mix(in srgb,var(--orange) 12%,var(--card));margin-bottom:16px;font-size:14px}
+.note .ic{color:var(--orange);margin-top:1px}
+.cell.iss .ind{width:10px;height:10px;border-radius:50%;flex:none}
+.iss.fout .ind{background:var(--red)}.iss.let .ind{background:var(--orange)}.iss.trainer .ind{background:var(--blue)}
+.ok{color:var(--green)}
+.empty{color:var(--mute)}
+.es{text-align:center;padding:44px 20px;color:var(--mute)}
+.es .ic{width:46px;height:46px;stroke-width:1.4;margin-bottom:8px}
+.es h3{color:var(--ink);font-size:19px;margin:0 0 4px}
+.form2{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.32);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#ov.on{display:flex;animation:fade .2s}
+#dlg{background:var(--card);color:var(--ink);border-radius:16px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:22px 22px 18px;box-shadow:0 24px 70px rgba(0,0,0,.3);animation:pop .25s cubic-bezier(.2,.9,.3,1.15)}
+#dlg h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px}
+.hint{color:var(--mute);font-size:14px;margin:4px 0 14px}
+.dacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:20px}
+.opts{display:grid;gap:8px;margin-top:8px}.opts button{justify-content:flex-start;min-height:46px;padding:8px 14px;font-size:15px}
+.opts button small{margin-left:auto;color:var(--mute);font-weight:400;font-size:13px}
+.swl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--sep);border-bottom:1px solid var(--sep);margin:16px 0;cursor:pointer}
+.swl small{display:block;color:var(--mute);font-size:12.5px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute);font-weight:500}
+label.f>*{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end}
+.isl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.isl li{display:flex;gap:8px;align-items:center;font-size:14px}
+.bar{height:6px;border-radius:3px;background:var(--fill);overflow:hidden;margin:18px 0}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .2s}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(36,36,38,.95);color:#fff;padding:11px 18px;border-radius:14px;font-weight:500;font-size:14.5px;display:none;z-index:30;max-width:min(92vw,560px);align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#toast.on{display:flex;animation:up .25s ease-out}
+#toast button{background:none;color:#0a84ff;font-weight:600;padding:2px 4px;min-height:28px}
+@keyframes pop{from{transform:scale(.96);opacity:0}}@keyframes fade{from{opacity:0}}@keyframes up{from{transform:translate(-50%,10px);opacity:0}}@keyframes sheet{from{transform:translateY(50px);opacity:.4}}
+@media(max-width:900px){
+.shell{display:block}
+.side{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;padding:5px 4px calc(5px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--sep);flex-direction:row}
+.brand,.side .foot{display:none}
+.side nav{flex-direction:row;flex:1;justify-content:space-around}
+.side a{flex:1;flex-direction:column;gap:1px;padding:4px 0;font-size:10.5px;color:var(--mute);background:none!important;align-items:center}
+.side a .ic{width:25px;height:25px;color:inherit}
+.side a[aria-current],.side a[aria-current] .ic{color:var(--blue)}
+.side .cnt{display:none}
+.side .cnt.r{display:block;position:absolute;top:0;left:calc(50% + 6px);font-size:11px;line-height:17px;padding:0 5px;margin:0}
+.hdr{padding:10px 16px}
+.hdr h1{font-size:24px}
+main{padding:6px 14px 110px}
+.md{display:block}
+.mcol{position:static;max-height:none;background:none;box-shadow:none;overflow:visible;margin-bottom:10px;border-radius:0}
+.lh{border:0;padding:0 0 8px}
+.list{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.li{width:auto;flex:none;min-height:38px;border-radius:999px;background:var(--card);padding:5px 14px 5px 10px;box-shadow:var(--sh)}
+.li .s{display:none}
+.li .av{width:24px;height:24px;font-size:10px}
+#toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+@media(max-width:600px){
+.hdr .acts .l{display:none}.hdr .m{display:inline}
+.hdr{flex-wrap:wrap}.hdr .ttl{flex:1 1 100%}.hdr .acts{flex:1 1 100%}.hdr .acts #b-solve{margin-left:auto}
+.hdr .st{max-width:52vw}
+input,select{font-size:16px}
+.cell>select,.cell>input:not([type]),.cell>input[type=text]{width:56%}
+#ov{align-items:flex-end;padding:0}
+#dlg{border-radius:16px 16px 0 0;max-height:92vh;padding-bottom:calc(18px + env(safe-area-inset-bottom));animation:sheet .3s cubic-bezier(.2,.9,.3,1)}
+.dhead .big{width:48px;height:48px;font-size:18px}.dhead h2{font-size:22px}
+.tiles{grid-template-columns:repeat(2,1fr)}
+.tile b{font-size:26px}
+.dacts button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px">Planner laden…</p></div>
+<div id="ov"><div id="dlg" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+<script type="application/json" id="data">null</script>
+<script id="main">
+{
+const DAY=['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'];
+const DS=['Ma','Di','Wo','Do','Vr','Za','Zo'];
+const TYPES={kwart:'Kwart zaal',derde:'1/3 zaal',half:'Halve zaal',heel:'Hele zaal',kracht:'Krachthonk'};
+const MODES={voor:'direct ervoor',na:'direct erna',dag:'zelfde dag'};
+const RESTS={0:'Mag dagen achter elkaar',1:'Niet 2 dagen achter elkaar',2:'Minstens 2 rustdagen ertussen'};
+const LS='zaalindeling-concept-v1';
+const ageOf=t=>!t.cat||t.cat==='Overig'?'':t.cat==='Senioren'?'s':'j';
+const CATS={'Kabouters/F':[990,1110],'E-jeugd':[990,1140],'D-jeugd':[990,1170],'C-jeugd':[1050,1230],'B-jeugd':[1050,1260],'A-jeugd':[1080,1290],'Senioren':[1140,1320],'Overig':[990,1320]};
+const tinfo=n=>(S.trainerInfo||{})[n.toLowerCase()]||{};
+const tm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const rnd=a=>a[Math.random()*a.length|0];
+const $=s=>document.querySelector(s);
+const app=$('#app');
+
+function seed(){
+  const T=(id,name,color,from,to)=>({id,name,color,from,to,rest:1,trainers:'',notWith:[]});
+  const teams=[T('kab','Kabouters','#a5652c',990,1110),T('f1','F1','#9cc47f',990,1110),T('f2','F2','#6fa65a',990,1110),
+    T('e1','E1','#e6b8ae',990,1140),T('e2','E2','#d4806e',990,1140),T('e3','E3','#b8492e',990,1140),
+    T('d1','D1','#f7e3cf',990,1170),T('d2','D2','#f2c99c',990,1170),T('d3','D3','#eaaa6c',990,1170),
+    T('dc','DC','#b3a6d6',1050,1230),T('db','DB','#e8cfdc',1050,1260),T('ds','DS','#9a4a6e',1140,1320),
+    T('ha','HA','#c6d5f2',1050,1290),T('hb','HB','#d3dee4',1080,1260),T('hc','HC','#d9ead3',1050,1230),
+    T('hs1','HS1','#a6bcef',1140,1320),T('hs2','HS2','#4a78d0',1140,1320),
+    T('kp','Keepers','#9b9b9b',1080,1320),T('rc','Recreanten','#cfe6c0',1140,1320)];
+  const sessions=[],plan={};
+  const X=(id,team,dur,type,loc,places,link,mode)=>{sessions.push({id,teams:[team],dur,type,loc,count:places.length,link:link||null,mode:mode||'voor'});places.forEach(([d,t,p],k)=>plan[id+'#'+k]={d,t,p,pin:false})};
+  const Z1=['1a','1b'],Z2=['2a','2b'],K=['kr'],TOL=['tol'],SP='Sporthal',DT='De Tol Bunnik';
+  X('kab','kab',60,'heel',SP,[[4,1020,Z1]]);
+  X('f1','f1',60,'half',SP,[[4,1020,['2a']]]);
+  X('f2','f2',60,'half',SP,[[4,1020,['2b']]]);
+  X('e1h','e1',60,'half',SP,[[0,1080,['1a']]]);X('e1z','e1',60,'heel',SP,[[3,990,Z1]]);
+  X('e2h','e2',60,'half',SP,[[0,1080,['1b']]]);X('e2z','e2',60,'heel',SP,[[3,990,Z2]]);
+  X('e3h','e3',60,'half',SP,[[0,1080,['2a']]]);X('e3z','e3',60,'heel',SP,[[3,1050,Z1]]);
+  X('d1z','d1',60,'heel',SP,[[2,1080,Z1]]);X('d1h','d1',60,'half',SP,[[4,1080,['1a']]]);
+  X('d2z','d2',60,'heel',SP,[[1,1080,Z1]]);X('d2h','d2',60,'half',SP,[[4,1080,['1b']]]);
+  X('d3z','d3',60,'heel',SP,[[1,1080,Z2]]);X('d3h','d3',60,'half',SP,[[4,1080,['2a']]]);
+  X('dcz','dc',90,'heel',SP,[[0,1140,Z1],[2,1080,Z2]]);
+  X('dbz','db',90,'heel',SP,[[0,1140,Z2],[3,1140,Z2]]);
+  X('dsz','ds',90,'heel',SP,[[0,1230,Z2],[2,1170,Z1]]);
+  X('haz','ha',90,'heel',SP,[[3,1140,Z1]]);X('hak','ha',60,'kracht',SP,[[3,1080,K]],'haz','voor');
+  X('hat','ha',90,'heel',DT,[[1,1200,TOL]]);X('hak2','ha',60,'kracht',SP,[[0,1050,K]]);
+  X('hbz','hb',90,'heel',SP,[[1,1140,Z1]]);X('hbk','hb',60,'kracht',SP,[[1,1080,K]],'hbz','voor');
+  X('hbt','hb',90,'heel',DT,[[3,1170,TOL]]);
+  X('hct','hc',90,'heel',DT,[[1,1110,TOL]]);X('hcz','hc',90,'heel',SP,[[3,1050,Z2]]);
+  X('hs1z','hs1',90,'heel',SP,[[0,1230,Z1],[1,1230,Z2],[3,1230,Z1]]);
+  X('hs1k','hs1',60,'kracht',SP,[[0,1170,K],[1,1140,K],[3,1170,K]],'hs1z','voor');
+  X('hs2z','hs2',90,'heel',SP,[[1,1230,Z1],[3,1230,Z2]]);
+  X('hs2k','hs2',60,'kracht',SP,[[1,1170,K],[3,1140,K]],'hs2z','voor');
+  X('kpz','kp',60,'heel',SP,[[1,1170,Z2]]);
+  X('rcz','rc',90,'heel',SP,[[2,1170,Z2]]);
+  const B=[],bl=(d,ps,a,b)=>{for(const p of ps)for(let t=a;t<b;t+=30)B.push(d+'|'+p+'|'+t)};
+  const H4=['1a','1b','2a','2b'];
+  bl(0,H4,990,1080);bl(0,['kr'],990,1050);bl(2,H4,990,1080);bl(2,H4,1260,1320);bl(4,[...H4,'kr'],1140,1320);
+  bl(0,TOL,990,1320);bl(1,TOL,990,1110);bl(1,TOL,1290,1320);bl(2,TOL,990,1320);bl(3,TOL,990,1170);bl(3,TOL,1260,1320);bl(4,TOL,990,1320);
+  const halls=[{id:'z1',name:'Zaal 1',loc:SP,kind:'zaal',cap:1,parts:[{id:'1a',name:'1a'},{id:'1b',name:'1b'}]},
+    {id:'z2',name:'Zaal 2',loc:SP,kind:'zaal',cap:1,parts:[{id:'2a',name:'2a'},{id:'2b',name:'2b'}]},
+    {id:'kr',name:'Krachthonk',loc:SP,kind:'kracht',cap:2,parts:[{id:'kr',name:'Kracht'}]},
+    {id:'tol',name:'De Tol',loc:DT,kind:'zaal',cap:1,parts:[{id:'tol',name:'De Tol'}]}];
+  return {v:1,set:{start:990,end:1320,days:5,wRest:60,wTrainer:40},halls,blocked:B,teams,sessions,plan,accepted:[],savedAt:0};
+}
+
+// ---------- state ----------
+let S,dirty=false;
+{
+  let emb=null;try{emb=JSON.parse($('#data').textContent)}catch(e){}
+  S=emb||seed();
+  try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d&&d.at>(S.savedAt||0)&&d.state){S=d.state;dirty=true}}catch(e){}
+}
+S.sessions.forEach(s=>{if(s.type==='kracht'&&s.link&&s.link!=='auto'&&s.mode==='voor')s.link='auto'});
+if(!S.migr2){
+  const h1=S.halls.find(h=>h.parts.length===2&&h.parts[0].id==='1a'&&h.parts[1].id==='1b'),h2=S.halls.find(h=>h.parts.length===2&&h.parts[0].id==='2a'&&h.parts[1].id==='2b');
+  if(h1&&h2&&h1.loc===h2.loc){const loc=h1.loc,i=S.halls.indexOf(h1);
+    S.sessions.forEach(x=>{if(x.loc===loc){if(x.type==='half')x.type='kwart';else if(x.type==='heel')x.type='half'}});
+    S.halls=S.halls.filter(h=>h!==h1&&h!==h2);
+    S.halls.splice(i,0,{id:'sp',name:loc,loc,kind:'zaal',cap:1,parts:[...h1.parts,...h2.parts],groups:[{name:'1',parts:['1a','1b']},{name:'2',parts:['2a','2b']}]});}
+  S.migr2=true;
+}
+if(!S.migr3){S.teams.forEach(t=>{if(t.cat)return;const n=t.name.trim(),c=/^kab|^f\d/i.test(n)?'Kabouters/F':/^e\d/i.test(n)?'E-jeugd':/^d\d/i.test(n)?'D-jeugd':/^[dhjm]c\d?$/i.test(n)?'C-jeugd':/^[dhjm]b\d?$/i.test(n)?'B-jeugd':/^[dhjm]a\d?$/i.test(n)?'A-jeugd':/^[dh]s\d?$|recrea|senior/i.test(n)?'Senioren':'';if(c)t.cat=c});S.migr3=true}
+{const L=new Set(S.halls.map(h=>h.loc));S.sessions.forEach(x=>{if(x.loc&&!L.has(x.loc)){const h=S.halls.find(h=>h.name===x.loc);x.loc=h?h.loc:''}})}
+{const sm=new Map(S.sessions.map(x=>[x.id,x]));for(const [k,v] of Object.entries(S.plan)){if(!v.pin)continue;const [id,n]=k.split('#'),x=sm.get(id);if(!x)continue;x.fix=x.fix||[];if(!x.fix[+n]||x.fix[+n].d==null)x.fix[+n]={d:v.d,t:v.t}}}
+{const seen=new Map();S.sessions=S.sessions.filter(x=>{if(x.type!=='kracht')return true;x.link='auto';x.mode='voor';delete x.fix;const key=x.teams.join('+')+'|'+x.dur,o=seen.get(key);
+  if(o){const base=o.count;Object.keys(S.plan).filter(k=>k.startsWith(x.id+'#')).forEach(k=>{S.plan[o.id+'#'+(base+(+k.split('#')[1]))]=S.plan[k];delete S.plan[k]});o.count=Math.min(5,o.count+x.count);return false}seen.set(key,x);return true})}
+let hist=[],fut=[];
+function snap(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();fut=[]}
+let ver=0;
+function changed(full){dirty=true;ver++;try{localStorage.setItem(LS,JSON.stringify({at:Date.now(),state:S}))}catch(e){}full===false?soft():render()}
+function undo(){if(!hist.length)return toast('Niets om ongedaan te maken');fut.push(JSON.stringify(S));S=JSON.parse(hist.pop());changed()}
+
+const ART=window.claude&&claude.use?claude.use('artifact').catch(()=>null):Promise.resolve(null);
+const DLP=window.claude&&claude.use?claude.use('downloads').catch(()=>null):Promise.resolve(null);
+
+// ---------- model ----------
+const DOWN={heel:'half',half:'kwart',derde:'kwart'};
+const preMatch=(t,d)=>(t.match||[]).some(m=>(m+6)%7===d);
+const outOf=(s,k)=>((s.out||{})[k]||[]).filter(u=>(s.apart||[]).includes(u)&&s.teams.includes(u));
+function unitSets(s){const a=unitSets0(s);if(s.flex&&DOWN[s.type]){const k=new Set(a.map(o=>o.join('+')));unitSets0({...s,type:DOWN[s.type],flex:false}).forEach(o=>{if(!k.has(o.join('+')))a.push(o)})}return a}
+function unitSets0(s){
+  const out=[];
+  for(const h of S.halls){
+    if(s.loc&&h.loc!==s.loc)continue;
+    if(s.type==='kracht'){if(h.kind==='kracht')h.parts.forEach(p=>out.push([p.id]))}
+    else if(h.kind!=='kracht'){const g=(h.groups||[]).map(x=>x.parts.filter(id=>h.parts.some(p=>p.id===id))).filter(x=>x.length);
+      if(s.type==='heel')out.push(h.parts.map(p=>p.id));
+      else if(s.type==='half'){if(g.length)g.forEach(x=>out.push(x));else if(h.parts.length>1)h.parts.forEach(p=>out.push([p.id]))}
+      else if(s.type==='kwart'&&g.length)h.parts.forEach(p=>out.push([p.id]))
+      else if(s.type==='derde'&&h.parts.length===4)[1,2,3].forEach(n=>out.push([h.id+'~'+n]))}
+  }
+  return out.filter(o=>o.length);
+}
+const trKeys=t=>(t.trainers||'').split(/[,;\n]/).map(x=>x.trim()).filter(Boolean);
+function ctx(){
+  const st=S.set,sl=[];for(let t=st.start;t<st.end;t+=30)sl.push(t);
+  const ps=[];S.halls.forEach(h=>h.parts.forEach(p=>ps.push({...p,hall:h})));
+  const pidx=new Map(ps.map((p,i)=>[p.id,i]));
+  const nd=st.days,NS=sl.length,NP=ps.length,size=nd*NP*NS;
+  const cell=(d,pi,t)=>(d*NP+pi)*NS+(t-st.start)/30;
+  const blocked=new Uint8Array(size),cap=new Uint8Array(size);
+  for(let d=0;d<nd;d++)ps.forEach((p,pi)=>{for(const t of sl)cap[cell(d,pi,t)]=3*Math.max(1,p.hall.cap||1)});
+  for(const k of S.blocked){const [d,p,t]=k.split('|');const pi=pidx.get(p);if(pi==null||+d>=nd||+t<st.start||+t>=st.end)continue;blocked[cell(+d,pi,+t)]=1}
+  const tmap=new Map(S.teams.map(t=>[t.id,t]));
+  const inst=[],ord=new Map();
+  for(const s of S.sessions){
+    const teams=s.teams.map(id=>tmap.get(id)).filter(Boolean);if(!teams.length)continue;
+    const label=teams.map(t=>t.name).join('+');
+    const from=Math.max(...teams.map(t=>t.from))-(s.type==='kracht'?60:0),to=Math.min(...teams.map(t=>t.to));
+    const opts=unitSets(s),prim=new Set(unitSets0(s).map(o=>o.join('+')));
+    for(let k=0;k<s.count;k++){const fx=(s.fix||[])[k];
+      const trs=new Map();teams.forEach(t=>{let o=-1;if(s.type!=='kracht'){o=ord.get(t.id)||0;ord.set(t.id,o+1)}const m=new Map();trKeys(t).forEach(n=>{const c=(t.trN||{})[n.toLowerCase()];if(c&&(o<0||o>=c))return;m.set(n.toLowerCase(),n)});trs.set(t,m)});
+      const outs=outOf(s,k).map(id=>tmap.get(id)).filter(t=>t&&teams.includes(t)),mt=outs.length&&outs.length<teams.length?teams.filter(t=>!outs.includes(t)):teams;
+      const trOf=ts=>{const m=new Map();ts.forEach(t=>trs.get(t).forEach((v,x)=>m.set(x,v)));return m};
+      if(mt===teams)inst.push({id:s.id+'#'+k,s,k,teams,label,from,to,dur:s.dur,tr:trOf(teams),opts,prim,losOk:s.type==='kracht'&&k<(s.los|0),fix:fx&&fx.d!=null?fx:null});
+      else{const rs={...s,type:s.restType||DOWN[s.type]||s.type,flex:false},ro=unitSets(rs);
+        inst.push({id:s.id+'#'+k,s,k,teams:mt,label:mt.map(t=>t.name).join('+'),from:Math.max(...mt.map(t=>t.from)),to:Math.min(...mt.map(t=>t.to)),dur:s.dur,tr:trOf(mt),opts:ro,prim:new Set(ro.map(o=>o.join('+'))),fix:fx&&fx.d!=null?fx:null});
+        const as={...s,type:s.apartType||'half',flex:false},ao=unitSets(as),ap=new Set(ao.map(o=>o.join('+')));
+        for(const u of outs)inst.push({id:s.id+'#'+k+'~'+u.id,s:{...as,full:0,nb:0,fullReq:undefined},src:s,apart:u,k,teams:[u],label:u.name,from:u.from,to:u.to,dur:s.dur,tr:trOf([u]),opts:ao,prim:ap,fix:null})}}
+  }
+  const byId=new Map(inst.map(i=>[i.id,i]));
+  const sesById=new Map(S.sessions.map(x=>[x.id,x])),rootOf=(i,n=0)=>{if(n>8||i.apart||i.s.mode!=='tegelijk'||!i.s.link)return i.id;const ps=sesById.get(i.s.link);const pi=ps&&byId.get(ps.id+'#'+(i.k%ps.count));return pi?rootOf(pi,n+1):i.id};
+  inst.forEach(i=>i.root=rootOf(i));
+  const pairs=[];
+  for(let a=0;a<inst.length;a++)for(let b=a+1;b<inst.length;b++){
+    const I=inst[a],J=inst[b];
+    const share=I.teams.some(t=>J.teams.includes(t));
+    let link=null;
+    if(!I.apart&&!J.apart&&I.s.link===J.s.id&&J.k===I.k%J.s.count)link={c:I,p:J};
+    else if(!I.apart&&!J.apart&&J.s.link===I.s.id&&I.k===J.k%I.s.count)link={c:J,p:I};
+    const nw=I.teams.some(t=>J.teams.some(u=>(t.notWith||[]).includes(u.id)||(u.notWith||[]).includes(t.id)));
+    const tr=share||I.root===J.root?[]:[...I.tr.keys()].filter(k=>J.tr.has(k)).map(k=>I.tr.get(k));
+    const auto=share&&((I.s.link==='auto'&&I.s.type==='kracht'&&J.s.type!=='kracht')||(J.s.link==='auto'&&J.s.type==='kracht'&&I.s.type!=='kracht'));
+    if(share||link||nw||tr.length)pairs.push({I,J,share,link,nw,tr,auto});
+  }
+  inst.forEach(i=>{i.kr=[];i.syncKids=[];i.sync=null});
+  for(const pr of pairs)if(pr.link&&pr.link.c.s.mode==='tegelijk'){pr.link.c.sync=pr.link.p;pr.link.p.syncKids.push(pr.link.c)}
+  for(const i of inst)if(i.s.type==='kracht'&&i.s.link==='auto'){i.halls=inst.filter(j=>j.s.type!=='kracht'&&j.teams.some(t=>i.teams.includes(t)));i.halls.forEach(h=>h.kr.push(i))}
+  const teamInst=new Map(S.teams.map(t=>[t.id,[]]));
+  inst.forEach(i=>i.teams.forEach(t=>teamInst.get(t.id).push(i)));
+  return {sl,ps,pidx,nd,NS,NP,size,cell,blocked,cap,inst,byId,pairs,teamInst,tmap};
+}
+const THW=[null,[[0,3],[1,1]],[[1,2],[2,2]],[[2,1],[3,3]]];
+const isThird=id=>String(id).includes('~');
+function thirdW(id){const [hid,n]=String(id).split('~'),h=S.halls.find(x=>x.id===hid);if(!h||h.parts.length!==4||!THW[+n])return [];return THW[+n].map(([i,w])=>[h.parts[i].id,w])}
+const p0of=(C,id)=>{if(isThird(id)){const w=thirdW(id);return w.length?C.ps[C.pidx.get(w[0][0])]:null}return C.ps[C.pidx.get(id)]};
+const partName=(C,id)=>{if(isThird(id))return '1/3 '+(['','links','midden','rechts'][String(id).split('~')[1]]||'');const p=C.ps[C.pidx.get(id)];return p?p.name:'?'};
+function where(C,a){
+  if(!a.p.length)return '?';
+  if(isThird(a.p[0])){const [hid,n]=String(a.p[0]).split('~'),h=S.halls.find(x=>x.id===hid);return '1/3 zaal '+(['','links','midden','rechts'][n]||n)+(h&&S.halls.filter(x=>x.kind!=='kracht').length>1?' '+h.name:'')}
+  const p0=C.ps[C.pidx.get(a.p[0])];if(!p0)return '?';
+  if(a.p.length>1&&a.p.length===p0.hall.parts.length)return p0.hall.name;
+  const gr=(p0.hall.groups||[]).find(g=>g.parts.length===a.p.length&&g.parts.every(x=>a.p.includes(x)));if(gr)return 'helft '+gr.name;
+  return a.p.map(x=>partName(C,x)).join('+');
+}
+function occ(C,i,a){
+  const m=new Map();for(const p of a.p){if(isThird(p)){const w=thirdW(p);if(!w.length)m.set(p,3);else w.forEach(([q,x])=>m.set(q,(m.get(q)||0)+x))}else m.set(p,3)}
+  const r=[...m].map(([p,w])=>[p,a.t,a.t+i.dur,w]),f=Math.min(i.s.full|0,i.dur);
+  if(!f||i.s.type==='heel'||i.s.type==='kracht'||i.s.fullReq==='liefst')return r;
+  if(i.s.fullAt==='auto'&&a.dom)return r;
+  const p0=p0of(C,a.p[0]);if(!p0)return r;
+  const t0=i.s.fullAt==='start'?a.t:i.s.fullAt==='auto'?a.t+Math.min(a.fo||0,i.dur-f):a.t+i.dur-f;
+  for(const q of p0.hall.parts){const w=3-(m.get(q.id)||0);if(w>0)r.push([q.id,t0,t0+f,w])}
+  return r;
+}
+const fullOpts=s=>{const v=s.full?(s.full+({start:'b',auto:'a'}[s.fullAt]||'e')):'';let h=opt('','Nee',v);for(let m=30;m<s.dur;m+=30){h+=opt(m+'a',`${m} min, planner kiest wanneer`,v)+opt(m+'e',`Laatste ${m} min`,v)+opt(m+'b',`Eerste ${m} min`,v)}return h};
+const fullTxt=s=>{const f=s.full&&s.type!=='heel'&&s.type!=='kracht'?(s.fullAt==='auto'?`${s.full} min hele zaal (planner kiest wanneer)`:`${s.fullAt==='start'?'eerste':'laatste'} ${s.full} min hele zaal`)+(s.fullReq==='liefst'?', liefst':''):'';
+  const n=s.nb&&NBT.includes(s.type)?(s.nb>=s.dur?'hele training':s.nbAt==='auto'?s.nb+' min':(s.nbAt==='start'?'eerste ':'laatste ')+s.nb+' min')+' leeg deel ernaast (wens)':'';return [f,n].filter(Boolean).join(' · ')};
+const NBT=['kwart','derde','half'];
+const nbOpts=s=>{const v=s.nb?(s.nb>=s.dur?'w':s.nb+({start:'b',auto:'a'}[s.nbAt]||'e')):'';let h=opt('','Nee',v)+opt('w','Hele training',v);for(let m=30;m<s.dur;m+=30){h+=opt(m+'a',`${m} min, planner kiest wanneer`,v)+opt(m+'b',`Eerste ${m} min`,v)+opt(m+'e',`Laatste ${m} min`,v)}return h};
+const setNb=(s,v)=>{if(!v){delete s.nb;delete s.nbAt}else if(v==='w'){s.nb=s.dur;s.nbAt='start'}else{s.nb=parseInt(v);s.nbAt=v.endsWith('b')?'start':v.endsWith('a')?'auto':'end'}};
+function nbParts(C,i,a){
+  const p0=p0of(C,a.p[0]);if(!p0)return [];const h=p0.hall,own=new Set(a.p);
+  if(i.s.type==='kwart'){const g=(h.groups||[]).find(g=>g.parts.includes(a.p[0]));return g?g.parts.filter(x=>!own.has(x)):[]}
+  if(i.s.type==='half')return h.parts.map(p=>p.id).filter(x=>!own.has(x));
+  if(i.s.type==='derde'){const n=+String(a.p[0]).split('~')[1];const ns=n===2?[1,3]:[2];return [...new Set(ns.flatMap(k=>thirdW(h.id+'~'+k).map(x=>x[0])))]}
+  return [];
+}
+const setFull=(s,v)=>{if(!v){delete s.full;delete s.fullAt}else{s.full=parseInt(v);s.fullAt=v.endsWith('b')?'start':v.endsWith('a')?'auto':'end'}};
+const locOf=(C,a)=>{const p=p0of(C,a.p[0]);return p?p.hall.loc:''};
+const hallOf=(C,a)=>{const p=p0of(C,a.p[0]);return p?p.hall.id:''};
+const tname=i=>i.s.type==='kracht'?i.label+' (kracht)':i.label;
+
+function evaluate(C,P,detail){
+  let cost=0;const iss=[],err=new Set(),warn=new Set();
+  const add=(c,lvl,msg,ids,x)=>{cost+=c;if(detail&&lvl){iss.push({lvl,msg,ids,...x});ids.forEach(id=>(lvl==='fout'?err:warn).add(id))}};
+  const st=S.set,cnt=new Int16Array(C.size),who=detail?new Map():null;
+  for(const i of C.inst){
+    const a=P[i.id];
+    if(!a){add(3000,'fout',`${tname(i)} (${TYPES[i.s.type].toLowerCase()}, ${i.dur} min) is nog niet ingedeeld`+(i.opts.length?'':': er is geen passend zaaldeel'),[i.id]);continue}
+    const end=a.t+i.dur;
+    if(a.d>=C.nd||a.t<st.start||end>st.end){add(3000,'fout',`${tname(i)} valt buiten de roosterdagen of -tijden`,[i.id]);continue}
+    const out=Math.max(0,i.from-a.t)+Math.max(0,end-i.to);
+    if(out)add(out/30*300,'fout',`${tname(i)} traint ${DS[a.d]} ${tm(a.t)}–${tm(end)}, buiten het tijdvenster ${tm(i.from)}–${tm(i.to)}`,[i.id]);
+    for(const [k,n] of i.tr){const ti=(S.trainerInfo||{})[k];if(!ti)continue;
+      if((ti.days||[]).includes(a.d))add(1000,'fout',`Trainer ${n} kan niet op ${DAY[a.d].toLowerCase()} (${tname(i)})`,[i.id]);
+      else{const dt=(ti.dt||{})[a.d]||{},tf=dt.from||ti.from,tt=dt.to||ti.to;
+      if(tf&&a.t<tf)add((tf-a.t)/30*300,'fout',`Trainer ${n} kan ${DAY[a.d].toLowerCase()} pas vanaf ${tm(tf)} (${tname(i)} begint ${tm(a.t)})`,[i.id]);
+      else if(tt&&a.t+i.dur>tt)add((a.t+i.dur-tt)/30*300,'fout',`Trainer ${n} moet ${DAY[a.d].toLowerCase()} om ${tm(tt)} weg (${tname(i)} duurt tot ${tm(a.t+i.dur)})`,[i.id]);}}
+    let bh=0,bad=false;
+    for(const [p,t0,t1,w] of occ(C,i,a)){
+      const pi=C.pidx.get(p);if(pi==null){bad=true;continue}
+      for(let t=t0;t<t1;t+=30){const c=C.cell(a.d,pi,t);cnt[c]+=w;if(C.blocked[c])bh++;if(who){let w=who.get(c);if(!w)who.set(c,w=[]);w.push(i)}}
+    }
+    for(const tt of i.teams)if((tt.noDays||[]).includes(a.d))add(1000,'fout',`${tt.name} traint niet op ${DAY[a.d].toLowerCase()} (${tname(i)})`,[i.id]);
+    for(const tt of i.teams)if(preMatch(tt,a.d))add(1000,'fout',`${tt.name} speelt ${DAY[(a.d+1)%7].toLowerCase()} een wedstrijd en traint niet op de dag ervoor (${tname(i)} op ${DAY[a.d].toLowerCase()})`,[i.id]);
+    if(i.apart)add(S.set.wApart??80,'let',`${i.apart.name} traint ${DS[a.d]} ${tm(a.t)} apart in ${where(C,a)} in plaats van samen met ${i.src.teams.filter(x=>x!==i.apart.id).map(x=>C.tmap.get(x)?.name).filter(Boolean).join(', ')}`,[i.id]);
+    if(i.s.flex&&!i.prim.has(a.p.join('+')))add(S.set.wFlex??100,'let',`${tname(i)} wijkt ${DS[a.d]} ${tm(a.t)} uit naar ${where(C,a)} (${TYPES[DOWN[i.s.type]].toLowerCase()} in plaats van ${TYPES[i.s.type].toLowerCase()})`,[i.id]);
+    if(i.fix&&(a.d!==i.fix.d||(i.fix.t!=null&&a.t!==i.fix.t)))add(1000,'fout',`${tname(i)} hoort vast op ${DAY[i.fix.d].toLowerCase()}${i.fix.t!=null?' om '+tm(i.fix.t):''} te staan`,[i.id]);
+    if(bad)add(3000,'fout',`${tname(i)} staat in een zaaldeel dat niet meer bestaat`,[i.id]);
+    if(bh)add(bh*1000,'fout',`${tname(i)} staat ${DS[a.d]} ${tm(a.t)} in ${where(C,a)}, maar dat is dan niet beschikbaar`,[i.id]);
+  }
+  const wNb=S.set.wNb??30;
+  for(const i of C.inst){const a=P[i.id];if(!a||a.d>=C.nd)continue;const s=i.s;
+    const wf=s.fullReq==='liefst'&&s.full&&s.type!=='heel'&&s.type!=='kracht',wn=s.nb&&NBT.includes(s.type);if(!wf&&!wn)continue;
+    const ow=new Map();for(const [p,t0,t1,w] of occ(C,i,a))ow.set(p,(ow.get(p)||0)+w);
+    const busy=(parts,t)=>parts.some(p=>{const pi=C.pidx.get(p);if(pi==null||t<S.set.start||t>=S.set.end)return false;const c=C.cell(a.d,pi,t);return cnt[c]-(ow.get(p)||0)>0||C.blocked[c]});
+    const chk=(parts,len,at,lab)=>{len=Math.min(len,i.dur);if(!parts.length||!len)return;
+      const offs=at==='auto'?Array.from({length:(i.dur-len)/30+1},(_,k)=>k*30):[at==='start'?0:i.dur-len];
+      let best=1e9,bo=0;for(const o of offs){let n=0;for(let t=a.t+o;t<a.t+o+len;t+=30)if(busy(parts,t))n++;if(n<best){best=n;bo=o}}
+      if(best)add(best*wNb,'let',`${tname(i)} ${DS[a.d]} ${tm(a.t)}: wens ${lab} niet gehaald (${best*30} van ${len} min bezet)`,[i.id])};
+    const p0=p0of(C,a.p[0]);
+    if(wf&&p0)chk(p0.hall.parts.map(p=>p.id),s.full,s.fullAt||'end','hele zaal');
+    if(wn)chk(nbParts(C,i,a),s.nb,s.nb>=i.dur?'start':s.nbAt||'end','leeg deel ernaast');
+  }
+  if(S.set.youthFirst??1){const byD=new Map();
+    for(const i of C.inst){const a=P[i.id];if(!a||i.s.type==='kracht')continue;const g=new Set(i.teams.map(ageOf));const k=g.has('s')?'s':g.has('j')?'j':'';if(!k)continue;
+      (byD.get(a.d)||byD.set(a.d,{j:[],s:[]}).get(a.d))[k].push([i,a])}
+    for(const [d,{j,s}] of byD)for(const [y,ya] of j)for(const [x,xa] of s){const ls=ya.t>xa.t,le=ya.t+y.dur>xa.t+x.dur;
+      if(ls||le)add(600,'fout',`${tname(y)} (jeugd) ${ls?'begint':'eindigt'} ${DAY[d].toLowerCase()} later dan ${tname(x)} (senioren): ${tm(ya.t)}–${tm(ya.t+y.dur)} tegenover ${tm(xa.t)}–${tm(xa.t+x.dur)}`,[y.id,x.id])}}
+  let gaps=0;const gl=[];const wc=S.set.wComp??15;
+  for(let d=0;d<C.nd;d++)for(let pi=0;pi<C.NP;pi++){let f=-1,l=-1;const b=(d*C.NP+pi)*C.NS;
+    for(let si=0;si<C.NS;si++)if(cnt[b+si]){if(f<0)f=si;l=si}
+    for(let si=f+1;si<l;si++)if(!cnt[b+si]&&!C.blocked[b+si]){gaps++;if(detail&&gl.length<8)gl.push(`${DS[d]} ${C.ps[pi].name} ${tm(S.set.start+si*30)}`)}}
+  cost+=gaps*wc;
+  if(detail&&gaps)iss.push({lvl:'let',msg:`${gaps} lege half${gaps===1?' uur':'uren'} tussen trainingen (o.a. ${gl.join(', ')}). Automatisch indelen schuift trainingen aan elkaar.`,ids:[]});
+  const seen=new Set();
+  for(let c=0;c<C.size;c++){
+    if(cnt[c]>C.cap[c]){
+      cost+=1000*Math.ceil((cnt[c]-C.cap[c])/3);
+      if(detail){const ids=who.get(c).map(i=>i.id);const key=ids.slice().sort().join();if(seen.has(key))continue;seen.add(key);
+        const t=c%C.NS,pi=Math.floor(c/C.NS)%C.NP,d=Math.floor(c/C.NS/C.NP);
+        add(0,'fout',`Dubbel geboekt: ${who.get(c).map(tname).join(' en ')} in ${C.ps[pi].name} op ${DS[d]} ${tm(S.set.start+t*30)}`,ids)}
+    }
+  }
+  for(const pr of C.pairs){
+    const {I,J}=pr,a=P[I.id],b=P[J.id];if(!a||!b)continue;
+    const ae=a.t+I.dur,be=b.t+J.dur,same=a.d===b.d;
+    const ov=same?Math.max(0,Math.min(ae,be)-Math.max(a.t,b.t)):0;
+    const ids=[I.id,J.id];
+    if(pr.link){
+      const ch=pr.link.c,pa=pr.link.p,x=P[ch.id],y=P[pa.id],xe=x.t+ch.dur,ye=y.t+pa.dur;
+      if(x.d!==y.d)add(1000,'fout',`${tname(ch)} moet op dezelfde dag zijn als de training van ${pa.label}`,ids);
+      else if(ch.s.mode==='tegelijk'){if(x.t!==y.t)add(600,'fout',`${tname(ch)} moet tegelijk met ${pa.label} beginnen (${DS[y.d]} ${tm(y.t)})`,ids);else if(locOf(C,x)!==locOf(C,y))add(600,'fout',`${tname(ch)} en ${pa.label} trainen tegelijk, maar op verschillende locaties`,ids)}
+      else if(ch.s.mode==='voor'){if(xe>y.t)add(600,'fout',`${tname(ch)} moet vóór de training van ${pa.label} (${tm(y.t)}) klaar zijn`,ids);else{const g=y.t-xe;if(g)add(g/30*12,g>=60?'let':null,`${tname(ch)} sluit niet direct aan: ${g} min tussen kracht en zaal (${DS[x.d]})`,ids)}}
+      else if(ch.s.mode==='na'){if(x.t<ye)add(600,'fout',`${tname(ch)} moet na de training van ${pa.label} (${tm(ye)}) beginnen`,ids);else{const g=x.t-ye;if(g)add(g/30*12,g>=60?'let':null,`${tname(ch)} sluit niet direct aan: ${g} min ertussen (${DS[x.d]})`,ids)}}
+      else if(ov)add(600,'fout',`${tname(ch)} en ${pa.label} overlappen in tijd`,ids);
+    }else if(pr.share&&same&&!pr.auto){
+      const com=I.teams.filter(t=>J.teams.includes(t)).map(t=>t.name).join(', ');
+      add(5000,'fout',`${com} traint twee keer op ${DAY[a.d].toLowerCase()} (${tname(I)} en ${tname(J)})`,ids);
+    }
+    if(pr.nw&&ov)add(600,'fout',`${I.label} en ${J.label} mogen niet tegelijk trainen (${DS[a.d]} ${tm(Math.max(a.t,b.t))})`,ids);
+    if(pr.tr.length&&same){
+      const la=locOf(C,a),lb=locOf(C,b);
+      for(const n of pr.tr){
+        const key=n+'|'+[I.label,J.label].sort().join('|');
+        if(ov){
+          if(la!==lb)add(1500,'fout',`Trainer ${n} staat tegelijk in ${la} (${tname(I)}) en ${lb} (${tname(J)}), ${DS[a.d]} ${tm(Math.max(a.t,b.t))}`,ids);
+          else if(!S.accepted.includes(key)&&!tinfo(n).multi){const sameHall=hallOf(C,a)===hallOf(C,b);
+            add(S.set.wTrainer*(sameHall?1:2),'trainer',`Trainer ${n} traint ${tname(I)} (${where(C,a)}) en ${tname(J)} (${where(C,b)}) tegelijk, ${DS[a.d]} ${tm(Math.max(a.t,b.t))}–${tm(Math.min(ae,be))}${sameHall?'':', in verschillende zalen'}. Klopt dat?`,ids,{key})}
+        }else if(la!==lb){const g=a.t>=be?a.t-be:b.t-ae;if(g<30)add(300,'let',`Trainer ${n} moet ${DS[a.d]} zonder reistijd van ${a.t<b.t?la:lb} naar ${a.t<b.t?lb:la} (${tname(I)} en ${tname(J)})`,ids)}
+      }
+    }
+  }
+  for(const i of C.inst){
+    if(!i.halls)continue;const a=P[i.id];if(!a)continue;const ae=a.t+i.dur;
+    const cand=i.halls.map(h=>P[h.id]).filter(b=>b&&b.d===a.d);
+    if(!cand.length&&i.losOk)continue;
+    if(!cand.length){add(1000,'fout',`${tname(i)} staat ${DAY[a.d].toLowerCase()}, maar dan heeft ${i.label} geen zaaltraining`,[i.id]);continue}
+    const kl=locOf(C,a),cl=cand.filter(b=>locOf(C,b)===kl);
+    if(!cl.length){add(1000,'fout',`${tname(i)} staat ${DAY[a.d].toLowerCase()} in ${kl}, maar de zaaltraining van ${i.label} is die dag ergens anders. Na krachttraining moet het team in ${kl} trainen.`,[i.id]);continue}
+    const after=cl.filter(b=>b.t>=ae).map(b=>b.t-ae);
+    if(!after.length){add(600,'fout',`${tname(i)} moet vóór de zaaltraining klaar zijn (${DS[a.d]} ${tm(a.t)}–${tm(ae)})`,[i.id]);continue}
+    const g=Math.min(...after);if(g)add(g/30*12,g>=60?'let':null,`${tname(i)} sluit niet direct aan op de zaaltraining: ${g} min ertussen (${DS[a.d]})`,[i.id]);
+  }
+  for(const [tid,list] of C.teamInst){
+    const team=C.tmap.get(tid);if(!team.rest||!list.length)continue;
+    const days=[...new Set(list.map(i=>P[i.id]&&P[i.id].d).filter(d=>d!=null))].sort((x,y)=>x-y);
+    for(let k=0;k+1<days.length;k++){const d1=days[k],d2=days[k+1];if(d2-d1<=team.rest)
+      add(S.set.wRest,'let',`${team.name} traint ${DAY[d1].toLowerCase()} en ${DAY[d2].toLowerCase()}${team.rest===1?': twee dagen achter elkaar':': te weinig rustdagen'}`,list.filter(i=>P[i.id]&&(P[i.id].d===d1||P[i.id].d===d2)).map(i=>i.id))}
+  }
+  return {cost,iss,err,warn,gaps};
+}
+
+// ---------- solver ----------
+function domain(C,i){
+  const res=[],all=[];
+  for(let d=0;d<C.nd;d++)for(const p of i.opts)for(let t=S.set.start;t+i.dur<=S.set.end;t+=30){
+    const o={d,t,p};all.push(o);
+    if(t<i.from||t+i.dur>i.to)continue;
+    if(i.teams.some(tt=>(tt.noDays||[]).includes(d)||preMatch(tt,d)))continue;
+    let ok=true;for(const [x,u0,u1] of occ(C,i,{d,t,p,dom:1})){const pi=C.pidx.get(x);for(let u=u0;u<u1;u+=30)if(C.blocked[C.cell(d,pi,u)])ok=false}
+    if(ok)res.push(o);
+  }
+  const base=res.length?res:all;
+  if(i.fix){const r=base.filter(o=>o.d===i.fix.d&&(i.fix.t==null||o.t===i.fix.t));if(r.length)return r;const r2=all.filter(o=>o.d===i.fix.d&&(i.fix.t==null||o.t===i.fix.t));if(r2.length)return r2}
+  return base;
+}
+let stopReq=false,stopAll=false;
+async function splitSearch(P0,cost0,msg){
+  const orig=S;let base=clone(S);base.plan=P0;let bc=cost0;
+  const cands=T=>{const out=[];for(const s of T.sessions)if((s.apart||[]).length&&s.teams.length>1)for(let k=0;k<s.count;k++)for(const u of s.apart)if(s.teams.includes(u))out.push([s.id,k,u]);return out};
+  const toggle=(T,[sid,k,u])=>{const s=T.sessions.find(x=>x.id===sid),o=s.out||{},l=o[k]||[];
+    if(l.includes(u)){o[k]=l.filter(x=>x!==u);if(!o[k].length)delete o[k];delete T.plan[sid+'#'+k+'~'+u]}
+    else{if(l.length+1>=s.teams.length)return false;o[k]=[...l,u]}
+    s.out=o;if(!Object.keys(o).length)delete s.out;return true};
+  try{for(let round=0;round<4&&!stopAll;round++){
+    const cs=cands(base);if(!cs.length)break;let win=null;
+    for(let j=0;j<cs.length&&!stopAll;j++){msg(`Apart trainen proberen (${j+1} van ${cs.length})`,j/cs.length);
+      const T=clone(base);if(!toggle(T,cs[j]))continue;S=T;const r=await solve(false,()=>{},30000);S=orig;
+      if(r.cost<(win?win.cost:bc)-5)win={T,P:r.P,cost:r.cost}}
+    if(!win)break;base=win.T;base.plan=win.P;bc=win.cost}}
+  finally{S=orig}
+  return {S:base,cost:bc};
+}
+function solve(scratch,prog,nOv){
+  const C=ctx(),P={};
+  for(const i of C.inst)if(S.plan[i.id])P[i.id]=clone(S.plan[i.id]);
+  const mv=C.inst.filter(i=>!(P[i.id]&&P[i.id].pin)&&i.opts.length);
+  mv.forEach(i=>i.dom=domain(C,i));
+  for(const i of mv)if(scratch||!P[i.id])P[i.id]={...rnd(i.dom),pin:false};
+  const mvs=new Set(mv.map(i=>i.id)),grp=new Map();
+  for(const pr of C.pairs)if(pr.link&&mvs.has(pr.I.id)&&mvs.has(pr.J.id)){
+    (grp.get(pr.I.id)||grp.set(pr.I.id,[]).get(pr.I.id)).push(pr.J);
+    (grp.get(pr.J.id)||grp.set(pr.J.id,[]).get(pr.J.id)).push(pr.I);
+  }
+  let cur=evaluate(C,P).cost,best=clone(P),bc=cur,it=0;
+  const N=nOv||Math.min(300000,Math.max(60000,mv.length*5000)),T0=scratch?500:150,T1=.5;
+  stopReq=false;
+  return new Promise(res=>{
+    if(!mv.length)return res({P,cost:cur});
+    const step=()=>{
+      const lim=Math.min(N,it+5000);
+      for(;it<lim;it++){
+        const T=T0*Math.pow(T1/T0,it/N),i=rnd(mv),g=grp.get(i.id);
+        let mem,old;
+        if(g&&Math.random()<.45){
+          mem=[i,...g];old=mem.map(m=>P[m.id]);
+          if(Math.random()<.6){const d=Math.random()*C.nd|0;mem.forEach(m=>P[m.id]={...P[m.id],d})}
+          else{const sh=Math.random()<.5?-30:30;mem.forEach(m=>P[m.id]={...P[m.id],t:P[m.id].t+sh})}
+        }else if(i.halls&&i.halls.length&&Math.random()<.5){const b=P[rnd(i.halls).id];mem=[i];old=[P[i.id]];P[i.id]=b?{d:b.d,t:b.t-i.dur,p:rnd(i.opts),pin:false}:{...rnd(i.dom),pin:false}}
+        else if(i.sync&&Math.random()<.5){const b=P[i.sync.id];mem=[i];old=[P[i.id]];P[i.id]=b?{d:b.d,t:b.t,p:rnd(i.opts),pin:false}:{...rnd(i.dom),pin:false}}
+        else{const oa=P[i.id];mem=[i];old=[oa];P[i.id]={...rnd(i.dom),pin:false};
+          for(const c of i.syncKids)if(mvs.has(c.id)&&P[c.id]&&!mem.includes(c)){mem.push(c);old.push(P[c.id]);P[c.id]={...P[c.id],d:P[i.id].d,t:P[i.id].t}}
+          if(oa)for(const k of i.kr){const ka=P[k.id];if(ka&&!ka.pin&&mvs.has(k.id)&&ka.d===oa.d&&ka.t+k.dur===oa.t){mem.push(k);old.push(ka);P[k.id]={...ka,d:P[i.id].d,t:P[i.id].t-k.dur}}}}
+        if(i.s.fullAt==='auto'&&i.s.full&&P[i.id]&&Math.random()<.5){const mx=Math.max(0,i.dur-i.s.full)/30;P[i.id]={...P[i.id],fo:(Math.random()*(mx+1)|0)*30}}
+        const nc=evaluate(C,P).cost;
+        if(nc<=cur||Math.random()<Math.exp((cur-nc)/T)){cur=nc;if(nc<bc){bc=nc;best=clone(P)}}
+        else mem.forEach((m,k)=>P[m.id]=old[k]);
+      }
+      prog(it/N);
+      if(it<N&&!stopReq)setTimeout(step,0);else res({P:best,cost:bc});
+    };
+    setTimeout(step,30);
+  });
+}
+
+// ---------- render helpers ----------
+function txtColor(hex){const n=parseInt((hex||'#888').slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>140?'#1d1d1f':'#ffffff'}
+let C,E,tab=(location.hash.slice(1)||'rooster');
+const TABS=[['rooster','Rooster','cal'],['teams','Teams','teams'],['trainers','Trainers','person'],['zalen','Zalen','court'],['varianten','Varianten','copy'],['controle','Controle','check']];
+const openTeams=new Set();let tq='',lastTog=null,selTeam=null,selTr=null,teamView='detail',trView='detail';
+const fixTxt=s=>(s.fix||[]).slice(0,s.count).map(f=>f&&f.d!=null?DS[f.d]+(f.t!=null?' '+tm(f.t):''):null).filter(Boolean).join(', ');
+const timeOpts=(sel,from,to)=>{let h='';for(let t=from;t<=to;t+=30)h+=`<option value="${t}"${t===sel?' selected':''}>${tm(t)}</option>`;return h};
+const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`;
+const locs=()=>[...new Set(S.halls.map(h=>h.loc))];
+const IC={cal:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+teams:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.1c2.6.4 4.5 2.7 4.5 5.9"/>',
+person:'<circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 21c0-4.1 3.4-7.2 7.5-7.2s7.5 3.1 7.5 7.2"/>',
+court:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.6"/><path d="M2.5 9.5h2a2.5 2.5 0 0 1 0 5h-2M21.5 9.5h-2a2.5 2.5 0 0 0 0 5h2"/>',
+copy:'<rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.8 2.8L16.2 9.8"/>',
+reset:'<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.6"/><path d="M4 3.5v5.1h5.1"/>',
+undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+share:'<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/>',
+save:'<path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/>',
+done:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+spark:'<path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12.5A1.5 1.5 0 0 0 8.5 21h7a1.5 1.5 0 0 0 1.5-1.5L18 7M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/>',
+up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',right:'<path d="m9 6 6 6-6 6"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+warn:'<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/>',
+table:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M3 15h18M9 4v16"/>'};
+const ic=(n,c)=>`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const cnts=()=>({n:E.iss.filter(x=>x.lvl==='fout').length,t:E.iss.filter(x=>x.lvl==='trainer').length,w:E.iss.filter(x=>x.lvl==='let').length});
+const inits=s=>{const w=String(s).trim().split(/\s+/);return ((w[0]||'')[0]||'')+(w.length>1?(w[w.length-1][0]||''):((w[0]||'')[1]||''))};
+const grp=(title,body,foot)=>`${title?`<h3 class="gh">${title}</h3>`:''}<div class="grp">${body}</div>${foot?`<p class="gf">${foot}</p>`:''}`;
+const cell=(k,ctrl,sub)=>`<label class="cell"><span class="k"><span>${k}${sub?`<small>${sub}</small>`:''}</span></span>${ctrl}</label>`;
+const fl=(l,h)=>`<label class="fl"><span>${l}</span>${h}</label>`;
+const hallN=t=>(C.teamInst.get(t.id)||[]).filter(i=>i.s.type!=='kracht').length;
+const trNsel=(name,t)=>{const n=hallN(t),c=(t.trN||{})[lc(name)]||0;return `<select data-trnum="${esc(name)}" data-u="${esc(t.id)}" aria-label="Hoeveel trainingen">${opt(0,'Alle '+n+' trainingen',c>=n?0:c)}${Array.from({length:Math.max(0,n-1)},(_,k)=>opt(k+1,(k+1)+' van de '+n,c>=n?0:c)).join('')}</select>`};
+const pill=(attr,val,on,label,dot)=>`<label class="pill"><input type="checkbox" ${attr} value="${esc(val)}"${on?' checked':''}>${dot?`<span class="dot" style="background:${esc(dot)}"></span>`:''}${label}</label>`;
+const seg=(k,cur,a,b)=>`<div class="seg" role="group">${[a,b].map(([v,l])=>`<button data-seg="${k}:${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
+const SUB={
+  rooster:()=>{const p=C.inst.filter(i=>S.plan[i.id]).length;return `${p} van ${C.inst.length} trainingen ingedeeld · ${S.teams.length} teams`},
+  teams:()=>`${S.teams.length} teams · ${C.inst.filter(i=>i.s.type!=='kracht').length} zaaltrainingen per week`,
+  trainers:()=>{const n=trainerMap().length;return n===1?'1 trainer':n+' trainers'},
+  zalen:()=>`${S.halls.length} zalen · beschikbaarheid en instellingen`,
+  varianten:()=>{const n=(S.variants||[]).length;return n?`${n} bewaard`:'Nog niets bewaard'},
+  controle:()=>{const {n,t,w}=cnts();return n||t+w?`${n} fout${n===1?'':'en'} · ${t+w} aandachtspunt${t+w===1?'':'en'}`:'Alles in orde'}};
+
+function side(){
+  const {n,t,w}=cnts();
+  return `<aside class="side" id="side"><div class="brand"><span class="logo">${ic('court')}</span>Zaalindeling</div>
+  <nav>${TABS.map(([id,l,i])=>`<a href="#${id}"${tab===id?' aria-current="page"':''}>${ic(i)}<span>${l}</span>${id==='controle'&&(n||t+w)?`<span class="cnt${n?' r':''}">${n||t+w}</span>`:id==='teams'?`<span class="cnt">${S.teams.length}</span>`:''}</a>`).join('')}</nav>
+  <div class="foot">${dirty?'<span class="dotw"></span>Niet opgeslagen wijzigingen':'<span class="dotg"></span>Alles opgeslagen'}</div></aside>`;
+}
+function bar(){
+  const T=TABS.find(x=>x[0]===tab);
+  return `<header class="hdr" id="bar"><div class="ttl"><h1>${T[1]}</h1><div class="st">${esc(SUB[tab]())}</div></div>
+  <div class="acts"><button class="ib" id="b-reset" title="Opnieuw beginnen" aria-label="Opnieuw beginnen">${ic('reset')}</button>
+  <button class="ib" id="b-undo" title="Ongedaan maken (Ctrl+Z)" aria-label="Ongedaan maken">${ic('undo')}</button>
+  <button id="b-exp" title="Exporteren" aria-label="Exporteren">${ic('share')}<span class="l">Exporteren</span></button>
+  <button id="b-save" title="${dirty?'Wijzigingen opslaan':'Alles is opgeslagen'}" aria-label="${dirty?'Opslaan':'Opgeslagen'}">${ic(dirty?'save':'done')}<span class="l">${dirty?'Opslaan':'Opgeslagen'}</span></button>
+  <button class="pri" id="b-solve">${ic('spark')}<span class="l">Automatisch indelen</span><span class="m">Indelen</span></button></div></header>`;
+}
+
+function grid(mode){
+  const sl=C.sl,cells=new Map(),P=S.plan;
+  if(mode==='plan')for(const i of C.inst){const a=P[i.id];if(!a||a.d>=C.nd)continue;for(const [p,t0,t1] of occ(C,i,a))for(let t=t0;t<t1;t+=30){const k=a.d+'|'+p+'|'+t;let c=cells.get(k);if(!c)cells.set(k,c=[]);c.push(i)}}
+  const bset=new Set(S.blocked),hr=t=>t%60===0;
+  let h=`<table class="grid"><colgroup><col class="cd"><col class="cp">${sl.map(()=>'<col>').join('')}</colgroup><thead><tr><th></th><th></th>${sl.map(t=>`<th${hr(t)?' class="hr"':''}>${hr(t)?tm(t):''}</th>`).join('')}</tr></thead>`;
+  for(let d=0;d<C.nd;d++){
+    h+='<tbody>';
+    C.ps.forEach((p,r)=>{
+      h+=`<tr>${r===0?`<th class="dn" rowspan="${C.ps.length}">${DAY[d]}</th>`:''}<th class="pn">${esc(p.name)}</th>`;
+      if(mode==='avail'){for(const t of sl){const k=d+'|'+p.id+'|'+t;h+=`<td class="av${bset.has(k)?' x':''}${hr(t)?' hr':''}" data-k="${esc(k)}" title="${DS[d]} ${tm(t)} ${esc(p.name)}"></td>`}}
+      else{
+        let si=0;
+        while(si<sl.length){
+          const k0=d+'|'+p.id+'|'+sl[si],c0=cells.get(k0)||[],b0=bset.has(k0);
+          if(!c0.length){h+=`<td class="${b0?'x':''}${hr(sl[si])?' hr':''}"></td>`;si++;continue}
+          const sig=c0.map(i=>i.id).join();
+          let n=1;while(si+n<sl.length){const c=cells.get(d+'|'+p.id+'|'+sl[si+n])||[];if(c.map(i=>i.id).join()!==sig)break;n++}
+          const lab=[...new Set(c0.map(i=>i.label))].join('/'),col=c0[0].teams[0].color,fg=txtColor(col);
+          let bl=false;for(let j=0;j<n;j++)if(bset.has(d+'|'+p.id+'|'+sl[si+j]))bl=true;
+          const er=c0.some(i=>E.err.has(i.id))||bl,wa=c0.some(i=>E.warn.has(i.id)),pin=c0.some(i=>P[i.id].pin);
+          h+=`<td colspan="${n}" class="b${hr(sl[si])?' hr':''}" data-id="${esc(c0[0].id)}" title="${esc(lab)} ${tm(sl[si])}–${tm(sl[si]+n*30)}"><div class="ev${er?' er':wa?' wa':''}" style="background:${esc(col)};color:${fg}">${pin?'<span class="pin"></span>':''}<span class="t">${esc(lab)}</span></div></td>`;
+          si+=n;
+        }
+      }
+      h+='</tr>';
+    });
+    h+='</tbody>';
+  }
+  return h+'</table>';
+}
+const stTag=(err,wa,un)=>err?'<span class="tag r">Fout</span>':un?`<span class="tag o">${un} open</span>`:wa?'<span class="tag o">Let op</span>':'<span class="tag g">In orde</span>';
+function teamRows(){
+  return S.teams.map(t=>{
+    const ins=C.teamInst.get(t.id)||[],list=ins.map(i=>({i,a:S.plan[i.id]})).filter(x=>x.a).sort((x,y)=>x.a.d-y.a.d||x.a.t-y.a.t);
+    const tr=list.map(x=>`<div>${DS[x.a.d]} ${tm(x.a.t)}–${tm(x.a.t+x.i.dur)} <span class="mute">· ${esc(where(C,x.a))}${x.i.teams.length>1?' · met '+esc(x.i.teams.filter(u=>u!==t).map(u=>u.name).join(', ')):''}</span></div>`).join('');
+    return `<tr><td style="white-space:nowrap"><button class="lk" data-sel="${esc(t.id)}" data-go="1" style="color:var(--ink);font-weight:600"><span class="sw" style="background:${esc(t.color)}"></span>${esc(t.name)}</button></td><td>${esc(trKeys(t).join(', '))||'<span class="mute">–</span>'}</td><td>${tr||'<span class="mute">Geen trainingen</span>'}</td><td>${stTag(list.some(x=>E.err.has(x.i.id)),list.some(x=>E.warn.has(x.i.id)),ins.length-list.length)}</td></tr>`;
+  }).join('');
+}
+
+function vRooster(){
+  const placed=C.inst.filter(i=>S.plan[i.id]).length,un=C.inst.filter(i=>!S.plan[i.id]),{n,t,w}=cnts();
+  const tile=(v,l,c,h)=>`<${h?`a href="${h}"`:'div'} class="tile ${c}"><b>${v}</b><span>${l}</span></${h?'a':'div'}>`;
+  return `<div class="tiles">${tile(placed+'/'+C.inst.length,'trainingen ingedeeld',placed===C.inst.length?'g':'o')}${tile(n,n===1?'fout':'fouten',n?'r':'g','#controle')}${tile(w,'aandachtspunten',w?'o':'','#controle')}${tile(t,'trainer-checks',t?'o':'','#controle')}${(()=>{const em=emptyKeys(C,S.plan).length;return tile((em/2).toLocaleString('nl-NL'),'uur zaal leeg',em?'o':'g')})()}</div>
+  ${propsCard()}
+  ${un.length?`<div class="card"><h3>Nog niet ingedeeld</h3><div class="chips">${un.map(i=>`<button class="chip sm" data-id="${esc(i.id)}">${esc(tname(i))} · ${i.dur} min</button>`).join('')}</div></div>`:''}
+  <div class="card flush"><div class="scroll">${grid('plan')}</div></div>
+  <p class="foot">Tik op een training om hem te verplaatsen of vast te zetten. Een stip betekent vastgezet, rood omrand een fout en een oranje streep een aandachtspunt.</p>
+  <h3 class="gh">Per team</h3><div class="card flush"><div class="scroll"><table class="lst"><thead><tr><th>Team</th><th>Trainers</th><th>Trainingen</th><th>Status</th></tr></thead><tbody>${teamRows()}</tbody></table></div></div>`;
+}
+
+// ---------- voorstellen ----------
+let props=null,propsVer=-1,propsBusy=false;
+function emptyKeys(C2,P){
+  const used=new Set(),bs=new Set(S.blocked),r=[];
+  for(const i of C2.inst){const a=P[i.id];if(!a)continue;for(const [p,t0,t1] of occ(C2,i,a))for(let t=t0;t<t1;t+=30)used.add(a.d+'|'+p+'|'+t)}
+  for(let d=0;d<C2.nd;d++)for(const p of C2.ps){if(p.hall.kind==='kracht')continue;for(const t of C2.sl){const k=d+'|'+p.id+'|'+t;if(!bs.has(k)&&!used.has(k))r.push(k)}}
+  return r;
+}
+function trial(mut){const S0=S;let res=null;try{S=clone(S0);mut(S);const C2=ctx();for(const k of Object.keys(S.plan))if(!C2.byId.has(k))delete S.plan[k];const E2=evaluate(C2,S.plan,true);res={E2,em:emptyKeys(C2,S.plan).length}}catch(e){}S=S0;return res}
+const lvlN=(E2,l)=>E2.iss.filter(x=>x.lvl===l).length;
+async function findProps(){
+  if(propsBusy)return;propsBusy=true;props=[];propsVer=ver;render();
+  const base={f:lvlN(E,'fout'),w:lvlN(E,'let')+lvlN(E,'trainer'),em:emptyKeys(C,S.plan).length,cost:E.cost};
+  const empty=new Set(emptyKeys(C,S.plan)),cand=[];
+  const keysOf=s=>Object.keys(S.plan).filter(k=>k.startsWith(s.id+'#'));
+  const nameOf=s=>s.teams.map(id=>C.tmap.get(id)?.name).filter(Boolean).join(' + ');
+  for(const s of S.sessions){
+    if(s.type==='kracht'||!s.teams.length)continue;const ks=keysOf(s);if(ks.length<s.count)continue;const nm=nameOf(s);
+    for(const add of [30,60])if(s.dur+add<=180){
+      cand.push({sid:s.id,txt:`${nm} ${add} min langer laten trainen (${s.dur} → ${s.dur+add} min)`,mut:T=>{T.sessions.find(y=>y.id===s.id).dur+=add}});
+      cand.push({sid:s.id,txt:`${nm} ${add} min eerder laten beginnen (${s.dur} → ${s.dur+add} min)`,mut:T=>{T.sessions.find(y=>y.id===s.id).dur+=add;ks.forEach(k=>{if(T.plan[k])T.plan[k].t-=add})}});
+    }
+    const up={kwart:'half',derde:'half',half:'heel'}[s.type];
+    if(up)cand.push({sid:s.id,txt:`${nm} op een ${TYPES[up].toLowerCase()} in plaats van een ${TYPES[s.type].toLowerCase()}`,mut:T=>{const x=T.sessions.find(y=>y.id===s.id);x.type=up;const us=unitSets(x);ks.forEach(k=>{const P=T.plan[k];if(P)P.p=us.find(o=>P.p.every(q=>o.includes(q)))||us[0]})}});
+    if(s.teams.length>1){
+      const owner=C.tmap.get(s.teams[0]);
+      for(const u of s.teams.slice(1)){const ut=C.tmap.get(u);if(!ut)continue;
+        const udays=new Set();C.inst.forEach(i=>{if(i.teams.includes(ut)&&S.plan[i.id])udays.add(S.plan[i.id].d)});
+        for(const ty of ['half','kwart']){const us=unitSets({...s,type:ty});if(!us.length)continue;
+          ks.forEach(key=>{const a=S.plan[key];if(!a)return;const k=+key.split('#')[1];let n=0;
+            const tries=[{d:a.d,t:a.t}];for(let d=0;d<C.nd;d++)if(!udays.has(d)&&!udays.has(d-1)&&!udays.has(d+1))for(let t=Math.max(ut.from,S.set.start);t+s.dur<=Math.min(ut.to,S.set.end);t+=30)tries.push({d,t});
+            const fx=(s.fix||[])[k];
+            for(const tr of tries){if(n>=2)break;if(fx&&fx.d!=null&&(tr.d!==fx.d||(fx.t!=null&&tr.t!==fx.t)))continue;for(const o of us){let ok=true;for(const p of o)for(let x=tr.t;x<tr.t+s.dur;x+=30)if(!empty.has(tr.d+'|'+p+'|'+x)){ok=false;break}
+              if(!ok)continue;n++;const others=s.teams.filter(x=>x!==u).map(x=>C.tmap.get(x)?.name).filter(Boolean).join(' en ');
+              cand.push({sid:s.id+'>'+u,txt:`${ut.name} apart laten trainen op een ${TYPES[ty].toLowerCase()}: ${DAY[tr.d].toLowerCase()} ${tm(tr.t)}–${tm(tr.t+s.dur)} in ${where(C,{p:o})}, in plaats van samen met ${others}${s.count>1?' (1 van de '+s.count+' keer)':''}`,
+                mut:T=>{const x=T.sessions.find(y=>y.id===s.id);
+                  if(x.count>1){const last=x.count-1;delete T.plan[x.id+'#'+k];if(k!==last&&T.plan[x.id+'#'+last]){T.plan[x.id+'#'+k]=T.plan[x.id+'#'+last];delete T.plan[x.id+'#'+last]}
+                    if(x.fix){if(k!==last)x.fix[k]=x.fix[last];x.fix=x.fix.slice(0,last)}x.count=last}
+                  else x.teams=x.teams.filter(y=>y!==u);
+                  const nid=uid('s');T.sessions.push({id:nid,teams:[u],dur:x.dur,type:ty,loc:x.loc,count:1,link:null,mode:'voor',...(fx&&fx.d!=null?{fix:[{d:fx.d}]}:{})});T.plan[nid+'#0']={d:tr.d,t:tr.t,p:o.slice(),pin:false}}});break}}});}}
+    }
+    if(s.count<5){
+      const tms=s.teams.map(id=>C.tmap.get(id)).filter(Boolean),from=Math.max(...tms.map(t=>t.from)),to=Math.min(...tms.map(t=>t.to));
+      const days=new Set();C.inst.forEach(i=>{if(i.teams.some(t=>s.teams.includes(t.id))&&S.plan[i.id])days.add(S.plan[i.id].d)});
+      const opts=unitSets(s);let n=0;
+      for(let d=0;d<C.nd&&n<6;d++){if(days.has(d)||days.has(d-1)||days.has(d+1))continue;
+        for(const o of opts){for(let t=Math.max(from,S.set.start);t+s.dur<=Math.min(to,S.set.end);t+=30){
+          let ok=true;for(const p of o)for(let u=t;u<t+s.dur;u+=30)if(!empty.has(d+'|'+p+'|'+u)){ok=false;break}
+          if(!ok)continue;
+          const ed=empty.has(d+'|'+o[0]+'|'+(t-30))&&empty.has(d+'|'+o[0]+'|'+(t+s.dur));if(ed&&t>from)continue;
+          cand.push({sid:s.id,extra:1,txt:`${nm} een extra training geven: ${DAY[d].toLowerCase()} ${tm(t)}–${tm(t+s.dur)} in ${where(C,{p:o})}`,mut:T=>{const x=T.sessions.find(y=>y.id===s.id);const k=x.count;x.count++;T.plan[x.id+'#'+k]={d,t,p:o.slice(),pin:false};if(x.fix&&x.fix.length>k)x.fix[k]=null}});n++;break}}}
+    }
+  }
+  const out=[];
+  for(let j=0;j<cand.length;j++){
+    const c=cand[j],r=trial(c.mut);
+    if(r){const gain=base.em-r.em,f=lvlN(r.E2,'fout'),w=lvlN(r.E2,'let')+lvlN(r.E2,'trainer')-base.w;
+      if(gain>0&&f<=base.f&&r.E2.cost-base.cost<gain*40+200)out.push({...c,gain,w:Math.max(0,w),dc:r.E2.cost-base.cost})}
+    if(j%15===14){await new Promise(res=>setTimeout(res,0));if(propsVer!==ver){propsBusy=false;return}}
+  }
+  out.sort((a,b)=>(a.w>0)-(b.w>0)||b.gain-a.gain||a.dc-b.dc);
+  const per=new Map(),best=[];
+  for(const p of out){const k=p.sid+(p.extra?'x':'');if(per.has(k))continue;per.set(k,1);best.push(p);if(best.length>=10)break}
+  props=best;propsBusy=false;propsVer=ver;render();
+}
+function propsCard(){
+  const em=emptyKeys(C,S.plan).length,hrs=n=>(n/2).toLocaleString('nl-NL')+' uur';
+  const head=`<div class="sh" style="margin:0 0 4px"><div class="tx"><h3 style="margin:0">Voorstellen</h3></div>${!propsBusy?`<button class="sm" id="b-props">${ic('spark')}${props&&propsVer===ver?'Opnieuw zoeken':'Voorstellen zoeken'}</button>`:''}</div>`;
+  let body;
+  if(!em)body='<p class="hint" style="margin:0">Alle beschikbare zaaltijd is gevuld.</p>';
+  else if(propsBusy)body=`<p class="hint" style="margin:0">Bezig met zoeken naar verbeteringen…</p><div class="bar" style="margin:12px 0 0"><i style="width:60%;animation:none"></i></div>`;
+  else if(!props||propsVer!==ver)body=`<p class="hint" style="margin:0">Er staat nog <b>${hrs(em)}</b> zaaltijd leeg (alle zaaldelen samen, zonder geblokkeerde tijd). De planner kan voorstellen doen om die te vullen: langer trainen, een grotere zaal of een extra training.</p>`;
+  else if(!props.length)body=`<p class="hint" style="margin:0">Geen voorstellen gevonden die lege zaaltijd vullen zonder nieuwe fouten. Er staat ${hrs(em)} leeg; dat valt meestal buiten de tijdvensters van de teams.</p>`;
+  else body=`<p class="hint" style="margin:0 0 6px">Er staat ${hrs(em)} zaaltijd leeg. Deze aanpassingen vullen een deel daarvan zonder nieuwe fouten:</p>${(()=>{const row=(p,k)=>`<div class="cell"><span class="k"><span>${esc(p.txt)}<small>vult ${hrs(p.gain)}${p.w?` · ${p.w} aandachtspunt${p.w>1?'en':''} erbij`:''}</small></span></span><button class="sm pri" data-prop="${k}">Toepassen</button></div>`,box=h=>`<div class="grp" style="box-shadow:none;background:none;margin:0 -16px">${h}</div>`;
+    return box(props.slice(0,4).map(row).join(''))+(props.length>4?`<details class="mini" data-mk="props"><summary>Nog ${props.length-4} voorstellen</summary>${box(props.slice(4).map((p,k)=>row(p,k+4)).join(''))}</details>`:'')})()}`;
+  return `<div class="card">${head}${body}</div>`;
+}
+
+function sesSummary(t){
+  const ss=S.sessions.filter(s=>s.teams.includes(t.id)),z=ss.filter(s=>s.type!=='kracht').reduce((n,s)=>n+s.count,0),k=ss.filter(s=>s.type==='kracht').reduce((n,s)=>n+s.count,0);
+  return z||k?[z?z+'× zaal':'',k?k+'× kracht':''].filter(Boolean).join(' · '):'geen trainingen';
+}
+function teamState(t){const ins=C.teamInst.get(t.id)||[];return {err:ins.some(i=>E.err.has(i.id)),wa:ins.some(i=>E.warn.has(i.id)),un:ins.filter(i=>!S.plan[i.id]).length,ins}}
+function dHead(t){
+  const {err,wa,un,ins}=teamState(t);
+  const days=[...new Set(ins.map(i=>S.plan[i.id]).filter(Boolean).sort((a,b)=>a.d-b.d).map(a=>DAY[a.d]))];
+  return `<div class="dhead" id="dh"><span class="big" style="background:${esc(t.color)};color:${txtColor(t.color)}">${esc(inits(t.name))}</span><div class="tx"><h2>${esc(t.name)}</h2><div class="s">${esc([sesSummary(t),days.join(', '),trKeys(t).join(', ')].filter(Boolean).join(' · '))}</div></div>${stTag(err,wa,un)}</div>`;
+}
+function sesRow(s,own,others,lo){
+  const sib=own.filter(x=>x.id!==s.id&&x.link!==s.id),sid=esc(s.id),tg=s.mode==='tegelijk'&&s.link&&s.link!=='auto';
+  const sName=x=>x.teams.map(y=>C.tmap.get(y)?.name).filter(Boolean).join('+');
+  const syncC=S.sessions.filter(x=>x.type!=='kracht'&&x.teams[0]!==s.teams[0]&&!(x.mode==='tegelijk'&&x.link===s.id)&&!x.teams.includes(s.teams[0]));
+  const back=S.sessions.filter(x=>x.mode==='tegelijk'&&x.link===s.id);
+  const tgTxt=[tg?(o=>o?sName(o):'')(S.sessions.find(x=>x.id===s.link)):'',...back.map(sName)].filter(Boolean);
+  const extra=[s.teams.length>1?'samen met '+s.teams.slice(1).map(x=>C.tmap.get(x)?.name).filter(Boolean).join(', '):'',tgTxt.length?'tegelijk met '+tgTxt.join(', '):'',s.link&&!tg?'gekoppeld':'',(s.apart||[]).length?(s.apart.map(x=>C.tmap.get(x)?.name).filter(Boolean).join(', '))+' mag apart':''].filter(Boolean).join(' · ');
+  const fx=fixTxt(s);
+  return `<div class="cell ses"><div class="sh"><div class="tx"><b>${TYPES[s.type]}${s.loc?' · '+esc(s.loc):''}</b><span>${s.count}× ${s.dur} min${fullTxt(s)?' · '+fullTxt(s):''}${fx?' · vast op '+esc(fx):''}</span></div><button class="sm ib plain dst" data-delses="${sid}" aria-label="Training verwijderen" title="Training verwijderen">${ic('trash')}</button></div>
+  <div class="fls">${fl('Aantal',`<select data-s="${sid}" data-f="count">${[1,2,3,4,5].map(v=>opt(v,v+'× per week',s.count)).join('')}</select>`)}
+  ${fl('Duur',`<select data-s="${sid}" data-f="dur">${[30,60,90,120,150,180].map(v=>opt(v,v+' min',s.dur)).join('')}</select>`)}
+  ${fl('Zaaldeel',`<select data-s="${sid}" data-f="type">${Object.entries(TYPES).filter(([v])=>v!=='kracht').map(([v,l])=>opt(v,l,s.type)).join('')}</select>`)}
+  ${DOWN[s.type]?fl('Als het niet past',`<select data-s="${sid}" data-f="flex">${opt('','Niet uitwijken',s.flex?'1':'')}${opt('1','Uitwijken naar '+TYPES[DOWN[s.type]].toLowerCase(),s.flex?'1':'')}</select>`):''}
+  ${fl('Locatie',`<select data-s="${sid}" data-f="loc">${opt('','Maakt niet uit',s.loc)}${lo.map(l=>opt(l,l,s.loc)).join('')}</select>`)}
+  ${(s.type==='kwart'||s.type==='derde'||s.type==='half')?fl('Deel op hele zaal',`<select data-s="${sid}" data-f="full">${fullOpts(s)}</select>`)+(s.full?fl('Hele zaal is',`<select data-s="${sid}" data-f="fullReq">${opt('','Moet',s.fullReq||'')}${opt('liefst','Liefst (wens)',s.fullReq||'')}</select>`):'')+fl('Leeg deel ernaast',`<select data-s="${sid}" data-f="nb">${nbOpts(s)}</select>`):''}
+  ${Array.from({length:s.count},(_,k)=>{const f=(s.fix||[])[k]||{},n=s.count>1?' '+(k+1):'';return fl('Dag'+n,`<select data-fix="${sid}" data-k="${k}" data-f="d">${opt('','Planner kiest'+((cur=>cur?' (nu '+DS[cur.d].toLowerCase()+' '+tm(cur.t)+')':'')(S.plan[s.id+'#'+k])),f.d??'')}${Array.from({length:C.nd},(_,d)=>opt(d,DAY[d],f.d??'')).join('')}</select>`)+(f.d==null?'':fl('Begintijd'+n,`<select data-fix="${sid}" data-k="${k}" data-f="t">${opt('','Planner kiest'+((cur=>cur&&cur.d===f.d?' (nu '+tm(cur.t)+')':'')(S.plan[s.id+'#'+k])),f.t??'')}${timeOpts(f.t??-1,S.set.start,S.set.end-s.dur)}</select>`))}).join('')}</div>
+  <details class="mini" data-mk="mo:${sid}"><summary>Meer opties${extra?' <b>· '+esc(extra)+'</b>':''}</summary><div class="mbody">
+    <div class="fls">${fl('Tegelijk met',`<select data-s="${sid}" data-f="sync">${opt('','Nee',tg?s.link:'')}${syncC.map(x=>opt(x.id,`${sName(x)} · ${TYPES[x.type].toLowerCase()} ${x.dur} min${x.count>1?' ('+x.count+'×)':''}`,tg?s.link:'')).join('')}</select>`)}
+    ${back.length?`<div class="sub2" style="grid-column:1/-1">${esc(back.map(sName).join(', '))} ${back.length>1?'trainen':'traint'} tegelijk met deze training, ieder op een eigen zaaldeel.</div>`:''}
+    ${tg?'':fl('Koppelen aan',`<select data-s="${sid}" data-f="link">${opt('','Los',s.link||'')}${sib.map(x=>opt(x.id,`${TYPES[x.type]} ${x.dur} min`,s.link||'')).join('')}</select>`)}
+    ${s.link&&!tg?fl('Wanneer',`<select data-s="${sid}" data-f="mode">${Object.entries(MODES).map(([v,l])=>opt(v,l,s.mode)).join('')}</select>`):''}</div>
+    <div class="sub2">Alleen deze training samen met</div><div class="pills">${others.map(u=>pill(`data-jt="${sid}"`,u.id,s.teams.includes(u.id),esc(u.name),u.color)).join('')}</div>
+    ${s.teams.length>1?`<div class="sub2">Mag apart trainen als het rooster dan beter past</div><div class="pills">${s.teams.map(x=>C.tmap.get(x)).filter(Boolean).map(u=>pill(`data-apt="${sid}"`,u.id,(s.apart||[]).includes(u.id),esc(u.name),u.color)).join('')}</div>${(s.apart||[]).length?`<div class="fls" style="margin-top:8px">${fl('Apart op',`<select data-s="${sid}" data-f="apartType">${['half','derde','kwart'].map(v=>opt(v,TYPES[v],s.apartType||'half')).join('')}</select>`)}${fl('De rest traint dan op',`<select data-s="${sid}" data-f="restType">${['heel','half','derde','kwart'].map(v=>opt(v,TYPES[v],s.restType||DOWN[s.type]||s.type)).join('')}</select>`)}</div>`:''}`:''}</div></details></div>`;
+}
+function teamDetail(t){
+  const lo=locs(),id=esc(t.id),others=S.teams.filter(u=>u.id!==t.id),sum=a=>a.reduce((n,x)=>n+x.count,0);
+  const kr=S.sessions.find(s=>s.teams[0]===t.id&&s.type==='kracht'&&s.link==='auto');
+  const own=S.sessions.filter(s=>s.teams[0]===t.id&&s!==kr),joint=S.sessions.filter(s=>s.teams[0]!==t.id&&s.teams.includes(t.id));
+  const zsOwn=own.filter(x=>x.type!=='kracht'),tot=sum(zsOwn),jc=u=>sum(zsOwn.filter(x=>x.teams.includes(u.id))),mates=others.filter(u=>jc(u)),rest=others.filter(u=>!jc(u));
+  const zs=S.sessions.filter(x=>x.teams.includes(t.id)&&x.type!=='kracht'),by=l=>sum(zs.filter(x=>(x.loc||'')===l));
+  const via=S.teams.filter(u=>u.id!==t.id&&S.sessions.some(x=>x.teams[0]===u.id&&x.type!=='kracht'&&x.teams.includes(t.id)));
+  const locTxt=[...lo.map(l=>[l,by(l)]),['locatie maakt niet uit',by('')]].filter(x=>x[1]).map(x=>esc(x[0])+' '+x[1]+'×').join(', ');
+  return dHead(t)+
+  grp('Algemeen',
+    cell('Naam',`<input data-t="${id}" data-f="name" value="${esc(t.name)}" autocomplete="off">`)+
+    cell('Kleur',`<input type="color" data-t="${id}" data-f="color" value="${esc(t.color)}">`)+
+    cell('Leeftijdsgroep',`<select data-t="${id}" data-f="cat">${opt('','Kies…',t.cat||'')}${Object.keys(CATS).map(c=>opt(c,c,t.cat||'')).join('')}</select>`,'Vult het tijdvenster in')+
+    cell('Trainen vanaf',`<select data-t="${id}" data-f="from">${timeOpts(t.from,S.set.start,S.set.end)}</select>`)+
+    cell('Uiterlijk klaar',`<select data-t="${id}" data-f="to">${timeOpts(t.to,S.set.start,S.set.end)}</select>`)+
+    cell('Spreiding',`<select data-t="${id}" data-f="rest">${Object.entries(RESTS).map(([v,l])=>opt(v,l,t.rest)).join('')}</select>`)+
+    `<div class="cell wrap"><span class="k"><span>Niet trainen op<small>${(t.noDays||[]).length?'De planner slaat deze dagen over':'Tik een dag aan om die uit te sluiten'}</small></span></span><div class="pills no">${Array.from({length:C.nd},(_,d)=>pill(`data-tnd="${id}"`,d,(t.noDays||[]).includes(d),DAY[d])).join('')}</div></div>`+
+    `<div class="cell wrap" style="flex-direction:column;align-items:stretch;gap:8px"><span class="k"><span>Wedstrijddag<small>${(t.match||[]).length?'Geen training op '+t.match.map(m=>DAY[(m+6)%7].toLowerCase()).join(' en '):'Op de dag ervoor traint het team niet'}</small></span></span><div class="pills">${DAY.map((n,d)=>pill(`data-tmd="${id}"`,d,(t.match||[]).includes(d),n)).join('')}</div></div>`)+
+  grp('Trainingen per week',
+    (own.length||joint.length?'':`<div class="cell"><span class="k mute">Nog geen trainingen.</span></div>`)+
+    own.map(s=>sesRow(s,own,others,lo)).join('')+
+    joint.map(s=>{const o=C.tmap.get(s.teams[0]);return `<div class="cell"><span class="k"><span class="dot" style="background:${esc(o?.color)}"></span><span>Traint mee met <b>${esc(o?.name)}</b><small>${s.count}× ${s.dur} min ${TYPES[s.type].toLowerCase()}${s.loc?' in '+esc(s.loc):''}. Aanpassen doe je bij ${esc(o?.name)}.</small></span></span><button class="sm" data-sel="${esc(s.teams[0])}">Openen</button></div>`}).join('')+
+    `<div class="cell adds">${lo.map(l=>`<button class="sm" data-addses="${id}" data-type="heel" data-loc="${esc(l)}">${ic('plus')}${esc(l)}</button>`).join('')}<button class="sm" data-addses="${id}" data-type="heel" data-loc="">${ic('plus')}Locatie maakt niet uit</button></div>`,
+    `${sum(zs)}× zaal per week${locTxt?': '+locTxt:''}. Kies een dag (en eventueel begintijd) om een training vast te zetten, anders kiest de planner zelf.`)+
+  grp('Krachttraining',
+    cell('Aantal per week',`<select data-kr="${id}" data-f="count">${[0,1,2,3,4,5].map(v=>opt(v,v?v+'×':'Geen',kr?kr.count:0)).join('')}</select>`)+
+    (kr?cell('Duur',`<select data-kr="${id}" data-f="dur">${[30,60,90,120].map(v=>opt(v,v+' min',kr.dur)).join('')}</select>`):'')+
+    (kr?cell('Los van een zaaltraining',`<select data-kr="${id}" data-f="los">${Array.from({length:kr.count+1},(_,n)=>opt(n,n?(n===kr.count&&n>1?'Allemaal mogen los':n+'× mag los'):'Altijd vóór een zaaltraining',Math.min(kr.los|0,kr.count))).join('')}</select>`,'Een losse krachttraining mag op een dag zonder zaaltraining'):'')+
+
+    'Wordt direct vóór een zaaltraining op dezelfde dag en dezelfde locatie gepland, behalve als hij los mag. Krachttraining mag tot een uur vóór het tijdvenster van het team beginnen.')+
+  grp('Trainers',
+    `<div class="cell wrap"><div class="pills">${trainerMap().map(x=>pill(`data-trt="${esc(x.name)}"`,t.id,x.teams.includes(t.id),esc(x.name))).join('')||'<span class="mute">Nog geen trainers</span>'}</div></div>`+
+    (hallN(t)>1?trKeys(t).map(n=>cell(esc(n),trNsel(n,t),'Geeft')).join(''):'')+
+    cell(`${ic('plus')}Nieuwe trainer`,`<input data-addtr="${id}" placeholder="Naam" autocomplete="off">`),
+    'Tik een naam aan om die trainer aan dit team te koppelen. Geeft een trainer maar een deel van de trainingen, kies dan hoeveel; de planner bepaalt welke.')+
+  grp('Samen trainen',
+    mates.map(u=>cell(`<span class="dot" style="background:${esc(u.color)}"></span>${esc(u.name)}`,`<select data-togn="${id}" data-u="${esc(u.id)}">${Array.from({length:tot+1},(_,n)=>opt(n,n?n+'× samen':'Niet meer samen',jc(u))).join('')}</select>`)).join('')+
+    (tot&&rest.length?cell(`${ic('plus')}Team toevoegen`,`<select data-addmate="${id}">${opt('','Kies een team','')}${rest.map(u=>opt(u.id,u.name,'')).join('')}</select>`):tot?'':`<div class="cell"><span class="k mute">Voeg eerst een zaaltraining toe.</span></div>`),
+    `Samen betekent zelfde tijd en hetzelfde zaaldeel, en het telt voor beide teams als training: de eigen trainingen van het andere team gaan er automatisch af. Wil je tegelijk beginnen maar ieder op een eigen zaaldeel, kies dan bij een training onder Meer opties ‘Tegelijk met’. Kies per team hoeveel van de ${tot} zaaltraining${tot===1?'':'en'} samen zijn.${via.length?' '+esc(t.name)+' traint ook mee bij '+via.map(u=>esc(u.name)).join(', ')+'.':''}`)+
+  grp('Niet tegelijk met',
+    `<div class="cell wrap"><div class="pills">${others.map(u=>pill(`data-nw="${id}"`,u.id,(t.notWith||[]).includes(u.id),esc(u.name),u.color)).join('')||'<span class="mute">Geen andere teams</span>'}</div></div>`,
+    'Bijvoorbeeld als spelers of keepers bij beide teams meedoen.')+
+  `<div class="dfoot"><button class="sm ib" data-tmove="${id}" data-dir="-1" aria-label="Omhoog in de lijst" title="Omhoog in de lijst">${ic('up')}</button><button class="sm ib" data-tmove="${id}" data-dir="1" aria-label="Omlaag in de lijst" title="Omlaag in de lijst">${ic('down')}</button><button class="sm" data-tclr="${id}" title="Vaste dagen en tijden, uitgesloten dagen, niet tegelijk met, deel op hele zaal, tegelijk met en spreiding terug naar standaard">${ic('reset')}Voorkeuren wissen</button><button class="sm" data-dupteam="${id}">${ic('copy')}Kopiëren</button><button class="sm dst" data-delteam="${id}">${ic('trash')}Verwijderen</button></div>`;
+}
+function vTeams(){
+  const sg=seg('teams',teamView,['detail','Per team'],['table','Overzicht']);
+  if(!S.teams.length)return `<div class="card es">${ic('teams')}<h3>Nog geen teams</h3><p>Voeg je eerste team toe.</p><button class="pri" id="b-addteam">${ic('plus')}Team toevoegen</button></div>`;
+  if(!selTeam||!C.tmap.has(selTeam))selTeam=S.teams[0].id;
+  const q=tq.toLowerCase(),hid=t=>q&&!t.name.toLowerCase().includes(q)?' hidden':'';
+  if(teamView==='table'){
+    const lo=locs(),sum=a=>a.reduce((n,x)=>n+x.count,0);
+    const rows=S.teams.map(t=>{
+      const zs=S.sessions.filter(x=>x.teams.includes(t.id)&&x.type!=='kracht'),kr=S.sessions.filter(x=>x.teams.includes(t.id)&&x.type==='kracht'),{err,wa,un}=teamState(t);
+      const locTxt=[...lo.map(l=>[l,sum(zs.filter(x=>x.loc===l))]),['vrij',sum(zs.filter(x=>!x.loc))]].filter(x=>x[1]).map(x=>x[1]+'× '+x[0]).join(', ');
+      const mates=[...new Set(zs.flatMap(x=>x.teams).filter(id=>id!==t.id))].map(id=>C.tmap.get(id)?.name).filter(Boolean);
+      return `<tr data-row="${esc(t.id)}"${hid(t)}><td style="white-space:nowrap"><button class="lk" data-sel="${esc(t.id)}" data-go="1" style="color:var(--ink);font-weight:600"><span class="sw" style="background:${esc(t.color)}"></span>${esc(t.name)}</button></td>
+      <td>${esc(t.cat||'–')}</td><td style="white-space:nowrap">${tm(t.from)}–${tm(t.to)}</td><td>${sum(zs)}× ${[...new Set(zs.map(x=>x.dur+' min'))].join('/')}<div class="mute" style="font-size:12.5px">${[...new Set(zs.map(x=>TYPES[x.type].toLowerCase()))].join(', ')}</div></td>
+      <td>${esc(locTxt||'–')}</td><td>${kr.length?sum(kr)+'× '+[...new Set(kr.map(x=>x.dur+' min'))].join('/'):'–'}</td><td>${esc(mates.join(', ')||'–')}</td><td>${esc(trKeys(t).join(', '))||'<span class="tag o">geen</span>'}</td><td>${stTag(err,wa,un)}</td></tr>`}).join('');
+    return `<div class="tools">${sg}<div class="srch" style="max-width:240px">${ic('search')}<input id="i-q" type="search" placeholder="Zoeken" value="${esc(tq)}" autocomplete="off" aria-label="Team zoeken"></div><button class="sm" id="b-addteam">${ic('plus')}Team</button></div>
+    <div class="card flush"><div class="scroll"><table class="lst"><thead><tr><th>Team</th><th>Groep</th><th>Tijdvenster</th><th>Zaal</th><th>Locatie</th><th>Kracht</th><th>Samen met</th><th>Trainers</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+    <p class="foot">Tik op een teamnaam om de instellingen te openen.</p>`;
+  }
+  const t=C.tmap.get(selTeam);
+  const list=S.teams.map(u=>{const {err}=teamState(u);return `<button class="li" data-sel="${esc(u.id)}"${u.id===selTeam?' aria-current="true"':''}${hid(u)}><span class="dot" style="background:${esc(u.color)}"></span><span class="tx"><span class="n">${esc(u.name)}</span><span class="s">${esc(sesSummary(u))}</span></span>${err?'<span class="bdg" title="Fout in rooster"></span>':''}</button>`}).join('');
+  return `<div class="tools">${sg}</div><div class="md"><div class="mcol"><div class="lh"><div class="srch">${ic('search')}<input id="i-q" type="search" placeholder="Zoeken" value="${esc(tq)}" autocomplete="off" aria-label="Team zoeken"></div><button class="ib" id="b-addteam" aria-label="Team toevoegen" title="Team toevoegen">${ic('plus')}</button></div><div class="list">${list}</div></div>
+  <div class="det">${teamDetail(t)}</div></div>`;
+}
+
+function trainerMap(){
+  const m=new Map();
+  (S.extraTrainers||[]).forEach(n=>m.set(n.toLowerCase(),{name:n,teams:[]}));
+  S.teams.forEach(t=>trKeys(t).forEach(n=>{const k=n.toLowerCase();if(!m.has(k))m.set(k,{name:n,teams:[]});m.get(k).teams.push(t.id)}));
+  return [...m.values()].sort((a,b)=>a.name.localeCompare(b.name,'nl'));
+}
+function vTrainers(){
+  const L=trainerMap(),noTr=S.teams.filter(t=>!trKeys(t).length);
+  const sg=seg('trainers',trView,['detail','Per trainer'],['table','Overzicht']);
+  const warn=noTr.length?`<div class="note">${ic('warn')}<span><b>Teams zonder trainer:</b> ${noTr.map(t=>esc(t.name)).join(', ')}</span></div>`:'';
+  const add=`<form id="f-tr" class="addf"><input id="i-tr" placeholder="Nieuwe trainer" autocomplete="off" aria-label="Naam nieuwe trainer"><button class="ib" aria-label="Trainer toevoegen" title="Trainer toevoegen">${ic('plus')}</button></form>`;
+  if(!L.length)return `<div class="tools">${sg}</div>${warn}<div class="card es">${ic('person')}<h3>Nog geen trainers</h3><p>Voeg een trainer toe en koppel die aan teams.</p><div style="max-width:320px;margin:auto">${add}</div></div>`;
+  if(trView==='table')return `<div class="tools">${sg}<div style="width:280px">${add}</div></div>${warn}
+    <div class="card flush"><div class="scroll"><table class="lst mx"><thead><tr><th>Trainer</th>${S.teams.map(t=>`<th style="white-space:nowrap"><span class="sw" style="background:${esc(t.color)};margin:0 auto 3px;display:block"></span>${esc(t.name)}</th>`).join('')}<th>Teams</th></tr></thead><tbody>
+    ${L.map(x=>`<tr><td style="white-space:nowrap"><button class="lk" data-seltr="${esc(x.name)}" data-go="1" style="color:var(--ink);font-weight:600">${esc(x.name)}</button></td>${S.teams.map(t=>`<td><input type="checkbox" aria-label="${esc(x.name)} traint ${esc(t.name)}" data-trt="${esc(x.name)}" value="${esc(t.id)}"${x.teams.includes(t.id)?' checked':''}></td>`).join('')}<td>${x.teams.length}</td></tr>`).join('')}
+    </tbody></table></div></div><p class="foot">Vink aan welke trainer welk team traint.</p>
+    <h3 class="gh">Beschikbaarheid</h3><div class="card flush"><div class="scroll"><table class="lst mx"><thead><tr><th>Trainer</th>${Array.from({length:C.nd},(_,d)=>`<th>${DAY[d]}</th>`).join('')}</tr></thead><tbody>
+    ${L.map(x=>{const ti=tinfo(x.name);return `<tr><td style="white-space:nowrap"><button class="lk" data-seltr="${esc(x.name)}" data-go="1" style="color:var(--ink);font-weight:600">${esc(x.name)}</button></td>${Array.from({length:C.nd},(_,d)=>{const off=(ti.days||[]).includes(d),dt=(ti.dt||{})[d]||{},f=dt.from||ti.from,t=dt.to||ti.to;return `<td><input type="checkbox" data-tiav="${esc(x.name)}" value="${d}"${off?'':' checked'} aria-label="${esc(x.name)} beschikbaar op ${DAY[d]}">${!off&&(f||t)?`<div class="mute" style="font-size:11.5px">${f?tm(f):''}–${t?tm(t):''}</div>`:''}</td>`}).join('')}</tr>`}).join('')}
+    </tbody></table></div></div><p class="foot">Vink een dag uit als de trainer dan niet kan. Afwijkende tijden per dag stel je in bij de trainer zelf.</p>`;
+  if(!selTr||!L.some(x=>lc(x.name)===lc(selTr)))selTr=L[0].name;
+  const x=L.find(y=>lc(y.name)===lc(selTr)),ti=tinfo(x.name),k=esc(x.name);
+  const sched=[];x.teams.forEach(id=>(C.teamInst.get(id)||[]).forEach(i=>{const a=S.plan[i.id];if(a&&i.tr.has(lc(x.name))&&!sched.some(y=>y.i===i))sched.push({i,a})}));sched.sort((p,q)=>p.a.d-q.a.d||p.a.t-q.a.t);
+  const trIss=E.iss.filter(z=>z.lvl!=='let'&&new RegExp('\\b'+x.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(z.msg)&&/trainer/i.test(z.msg));
+  const list=L.map(y=>`<button class="li" data-seltr="${esc(y.name)}"${lc(y.name)===lc(x.name)?' aria-current="true"':''}><span class="av">${esc(inits(y.name).toUpperCase())}</span><span class="tx"><span class="n">${esc(y.name)}</span><span class="s">${esc(y.teams.map(id=>C.tmap.get(id).name).join(', ')||'geen team')}${(tinfo(y.name).days||[]).length?' · niet '+tinfo(y.name).days.slice().sort().map(d=>DS[d].toLowerCase()).join(', '):''}</span></span></button>`).join('');
+  const days=Array.from({length:C.nd},(_,d)=>d);
+  const det=`<div class="dhead"><span class="big av" style="width:60px;height:60px;font-size:22px">${esc(inits(x.name).toUpperCase())}</span><div class="tx"><h2>${k}</h2><div class="s">${x.teams.length?x.teams.length+' team'+(x.teams.length>1?'s':'')+' · '+sched.length+' trainingen per week':'nog geen team'}</div></div>${trIss.length?'<span class="tag o">Controleren</span>':''}</div>`+
+  grp('Algemeen',cell('Naam',`<input data-trn="${k}" value="${k}" autocomplete="off">`)+cell('Notitie',`<input data-ti="${k}" data-f="note" value="${esc(ti.note||'')}" placeholder="Telefoon, e-mail, opmerking" autocomplete="off">`))+
+  grp('Teams',`<div class="cell wrap"><div class="pills">${S.teams.map(t=>pill(`data-trt="${k}"`,t.id,x.teams.includes(t.id),esc(t.name),t.color)).join('')}</div></div>`+x.teams.map(id=>C.tmap.get(id)).filter(t=>hallN(t)>1).map(t=>cell(`<span class="dot" style="background:${esc(t.color)}"></span>${esc(t.name)}`,trNsel(x.name,t))).join(''),'Tik een team aan om het te koppelen. Geeft de trainer maar een deel van de trainingen van een team, kies dan hoeveel; de planner bepaalt welke.')+
+  grp('Beschikbaarheid per dag',days.map(d=>{const off=(ti.days||[]).includes(d),dt=(ti.dt||{})[d]||{};
+      return `<div class="cell avd${off?' off':''}"><span class="k"><span>${DAY[d]}<small>${off?'Niet beschikbaar':(dt.from||ti.from||dt.to||ti.to)?(dt.from||ti.from?'vanaf '+tm(dt.from||ti.from):'')+(dt.to||ti.to?(dt.from||ti.from?' tot ':'tot ')+tm(dt.to||ti.to):''):'Hele avond'}</small></span></span>
+      ${off?'':`<select data-tidt="${k}" data-d="${d}" data-f="from" aria-label="${DAY[d]} vanaf">${opt(0,'Vanaf'+(ti.from?' ('+tm(ti.from)+')':''),dt.from||0)}${timeOpts(dt.from||-1,S.set.start+30,S.set.end-30)}</select><select data-tidt="${k}" data-d="${d}" data-f="to" aria-label="${DAY[d]} tot">${opt(0,'Tot'+(ti.to?' ('+tm(ti.to)+')':''),dt.to||0)}${timeOpts(dt.to||-1,S.set.start+60,S.set.end-30)}</select>`}
+      <input type="checkbox" class="tg" data-tiav="${k}" value="${d}"${off?'':' checked'} aria-label="${DAY[d]} beschikbaar"></div>`}).join(''),
+    'Zet een dag uit als de trainer dan niet kan. Kies per dag een tijd als die afwijkt van de standaardtijd hieronder.')+
+  grp('Standaardtijden',
+    cell('Meestal beschikbaar vanaf',`<select data-ti="${k}" data-f="from">${opt(0,'Hele avond',ti.from||0)}${timeOpts(ti.from||-1,S.set.start+30,S.set.end-30)}</select>`)+
+    cell('Meestal beschikbaar tot',`<select data-ti="${k}" data-f="to">${opt(0,'Einde avond',ti.to||0)}${timeOpts(ti.to||-1,S.set.start+60,S.set.end-30)}</select>`)+
+    `<label class="cell"><span class="k"><span>Mag twee teams tegelijk trainen<small>Op dezelfde locatie, zonder controlevraag</small></span></span><input type="checkbox" class="tg" data-ti="${k}" data-f="multi"${ti.multi?' checked':''}></label>`)+
+  grp('Rooster deze week',sched.length?sched.map(({i,a})=>`<div class="cell"><span class="k"><span class="dot" style="background:${esc(i.teams[0].color)}"></span><button class="lk" data-id="${esc(i.id)}" style="color:var(--ink)">${esc(tname(i))}</button></span><span class="v">${DAY[a.d]} ${tm(a.t)}–${tm(a.t+i.dur)}</span></div>`).join(''):`<div class="cell"><span class="k mute">${x.teams.length?'Nog niets ingedeeld.':'Koppel eerst een team.'}</span></div>`)+
+  (trIss.length?grp('Controleren',trIss.map(z=>`<div class="cell iss ${z.lvl}"><span class="ind"></span><span class="k">${esc(z.msg)}</span>${z.key?`<button class="sm" data-acc="${esc(z.key)}">Klopt</button>`:''}</div>`).join('')):'')+
+  `<div class="dfoot"><button class="sm dst" data-trdel="${k}">${ic('trash')}Trainer verwijderen</button></div>`;
+  return `<div class="tools">${sg}</div>${warn}<div class="md"><div class="mcol"><div class="lh">${add}</div><div class="list">${list}</div></div><div class="det">${det}</div></div>`;
+}
+let cmpId=null;
+const diffCount=(a,b)=>C.inst.filter(i=>{const x=a[i.id],y=b[i.id];return !x!==!y||(x&&(x.d!==y.d||x.t!==y.t||x.p.join()!==y.p.join()))}).length;
+const teamLine=(P,t)=>(C.teamInst.get(t.id)||[]).map(i=>({i,a:P[i.id]})).filter(x=>x.a).sort((x,y)=>x.a.d-y.a.d||x.a.t-y.a.t).map(x=>`${DS[x.a.d]} ${tm(x.a.t)}–${tm(x.a.t+x.i.dur)} ${where(C,x.a)}${x.i.s.type==='kracht'&&!/Kracht/i.test(where(C,x.a))?' (kracht)':''}`);
+function vVar(){
+  const V=S.variants||[];
+  const cur={name:'Huidig rooster',plan:S.plan,cur:true};
+  const all=[cur,...V].map(v=>{const r=evaluate(C,v.plan,true),n=k=>r.iss.filter(x=>x.lvl===k).length;
+    return {...v,cost:Math.round(r.cost),f:n('fout'),l:n('let'),tr:n('trainer'),pl:C.inst.filter(i=>v.plan[i.id]).length,df:v.cur?0:diffCount(v.plan,S.plan)}});
+  const best=Math.min(...all.map(v=>v.cost));
+  const cv=V.find(v=>v.id===cmpId);
+  let cmp='';
+  if(cv){
+    const rows=S.teams.map(t=>{const a=teamLine(S.plan,t),b=teamLine(cv.plan,t);return a.join()===b.join()?'':`<tr><td style="white-space:nowrap;font-weight:600"><span class="sw" style="background:${esc(t.color)}"></span>${esc(t.name)}</td><td>${a.map(x=>`<div${b.includes(x)?'':' style="color:var(--red);font-weight:600"'}>${esc(x)}</div>`).join('')||'–'}</td><td>${b.map(x=>`<div${a.includes(x)?'':' style="color:var(--blue);font-weight:600"'}>${esc(x)}</div>`).join('')||'–'}</td></tr>`}).join('');
+    cmp=`<h3 class="gh">Verschil met ${esc(cv.name)}</h3>${rows?`<div class="card flush"><div class="scroll"><table class="lst"><thead><tr><th>Team</th><th>Huidig rooster</th><th>${esc(cv.name)}</th></tr></thead><tbody>${rows}</tbody></table></div></div><p class="foot">Alleen teams waarbij iets anders is. Gekleurd betekent dat het alleen in dat rooster voorkomt.</p>`:'<div class="card"><span class="mute">Geen verschillen.</span></div>'}`;
+  }
+  return `<div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+   <div class="card" style="margin:0"><h3>Huidig rooster bewaren</h3><p class="hint">Bewaar een momentopname om later terug te halen.</p><form id="f-var" class="form2"><input id="i-var" placeholder="Naam, bijv. Concept 1" autocomplete="off" style="flex:1"><button>Bewaren</button></form></div>
+   <div class="card" style="margin:0"><h3>Varianten laten maken</h3><p class="hint">De planner maakt verschillende roosters om te vergelijken.</p><div class="form2"><select id="i-n" style="flex:1" aria-label="Aantal varianten">${[2,3,4,5].map(v=>opt(v,v+' varianten',3)).join('')}</select><button class="pri" id="b-multi">${ic('spark')}Maken</button></div></div></div>
+  <div class="card flush"><div class="scroll"><table class="lst"><thead><tr><th>Rooster</th><th>Ingedeeld</th><th>Fouten</th><th>Aandacht</th><th>Trainer</th><th>Score</th><th>Anders</th><th></th></tr></thead><tbody>
+  ${all.map(v=>`<tr${v.cur?' style="background:var(--hov)"':''}><td>${v.cur?'<b>Huidig rooster</b>':`<input data-vname="${esc(v.id)}" value="${esc(v.name)}" style="width:170px" aria-label="Naam variant">`}${v.at?`<div class="mute" style="font-size:12.5px;margin-top:2px">${new Date(v.at).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`:''}</td>
+  <td>${v.pl}/${C.inst.length}</td><td>${v.f?`<span class="tag r">${v.f}</span>`:'<span class="ok">0</span>'}</td><td>${v.l}</td><td>${v.tr}</td><td>${v.cost}${v.cost===best&&all.length>1?' <span class="tag g">beste</span>':''}</td><td>${v.cur?'–':v.df+' trainingen'}</td>
+  <td>${v.cur?'':`<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="sm" data-vcmp="${esc(v.id)}">${cmpId===v.id?'Sluiten':'Vergelijk'}</button><button class="sm pri" data-vuse="${esc(v.id)}">Gebruiken</button><button class="sm ib plain dst" data-vdel="${esc(v.id)}" aria-label="Variant verwijderen" title="Variant verwijderen">${ic('trash')}</button></div>`}</td></tr>`).join('')}
+  </tbody></table></div></div>
+  <p class="foot">Score: hoe lager hoe beter. Fouten tellen zwaar, aandachtspunten en trainer-checks licht. Varianten worden bewaard als je op Opslaan tikt.</p>${cmp}`;
+}
+async function makeVariants(n){
+  solving=true;stopReq=false;
+  modal(`<h3>Varianten maken…</h3><p class="hint" id="m-st">Variant 1 van ${n}</p><div class="bar"><i id="s-bar"></i></div><button id="s-stop">Stoppen</button>`);
+  $('#s-stop').onclick=()=>{stopReq=true};
+  S.variants=S.variants||[];const made=[];snap();
+  const base=S.variants.length;
+  for(let k=0;k<n&&!stopReq;k++){
+    const st=$('#m-st');if(st)st.textContent=`Variant ${k+1} van ${n}`;
+    const r=await solve(true,f=>{const b=$('#s-bar');if(b)b.style.width=Math.round((k+f)/n*100)+'%'});
+    const v={id:uid('v'),name:'Variant '+(base+k+1),plan:r.P,at:Date.now()};S.variants.push(v);made.push(v);
+  }
+  solving=false;closeModal();changed();
+  toast(made.length+' variant'+(made.length===1?'':'en')+' gemaakt; vergelijk ze in de tabel');
+}
+function hallDay(h,d){
+  const bs=new Set(S.blocked),sl=C.sl,free=sl.map(t=>h.parts.map(p=>!bs.has(d+'|'+p.id+'|'+t)));
+  let odd=free.some(f=>f.some(x=>x!==f[0]));const all=free.map(f=>f.every(Boolean)),any=free.map(f=>f.some(Boolean));
+  const fi=any.indexOf(true),li=any.lastIndexOf(true);
+  if(fi<0)return {closed:true,odd:false,hrs:0};
+  for(let i=fi;i<=li;i++)if(!all[i])odd=true;
+  return {from:sl[fi],to:sl[li]+30,odd,closed:false,hrs:all.filter(Boolean).length/2};
+}
+function setHallDay(h,d,from,to){
+  const ids=new Set(h.parts.map(p=>d+'|'+p.id+'|'));
+  S.blocked=S.blocked.filter(k=>!ids.has(k.slice(0,k.lastIndexOf('|')+1)));
+  for(const t of C.sl)if(from==null||t<from||t>=to)h.parts.forEach(p=>S.blocked.push(d+'|'+p.id+'|'+t));
+}
+function availCard(){
+  const sl=C.sl,st=S.set.start,en=S.set.end;
+  const rows=S.halls.map(h=>{const hid=esc(h.id);let tot=0;
+    const tds=Array.from({length:C.nd},(_,d)=>{const r=hallDay(h,d);tot+=r.hrs;
+      const fo=`<select data-av="${hid}" data-d="${d}" data-f="from" aria-label="${esc(h.name)} ${DAY[d]} van">${opt('x','Dicht',r.closed?'x':r.from)}${sl.map(t=>opt(t,tm(t),r.closed?'x':r.from)).join('')}</select>`;
+      const to=r.closed?'':`<span class="mute">–</span><select data-av="${hid}" data-d="${d}" data-f="to" aria-label="${esc(h.name)} ${DAY[d]} tot">${sl.map(t=>t+30).filter(t=>t>r.from).map(t=>opt(t,tm(t),r.to)).join('')}</select>`;
+      return `<td><div class="avr${r.closed?' cl':''}">${fo}${to}</div>${r.odd?'<div class="avo">Afwijkend</div>':''}</td>`}).join('');
+    return `<tr><th><b>${esc(h.name)}</b><span>${esc(h.loc)} · ${tot.toLocaleString('nl-NL')} uur per week</span><button class="lk" data-avcopy="${hid}">Maandag voor alle dagen</button></th>${tds}</tr>`}).join('');
+  return `<div class="card flush"><div class="scroll"><table class="avt"><thead><tr><th></th>${Array.from({length:C.nd},(_,d)=>`<th>${DAY[d]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function vZalen(){
+  return `<h3 class="gh" style="margin-top:6px">Zalen en zaaldelen</h3><div class="card flush"><div class="scroll"><table class="lst"><thead><tr><th>Naam</th><th>Locatie</th><th>Soort</th><th>Delen</th><th>Helften</th><th>Teams tegelijk</th><th></th></tr></thead><tbody>
+  ${S.halls.map(h=>`<tr><td><input data-h="${esc(h.id)}" data-f="name" value="${esc(h.name)}" style="width:130px" aria-label="Naam"></td><td><input data-h="${esc(h.id)}" data-f="loc" value="${esc(h.loc)}" style="width:140px" aria-label="Locatie"></td>
+  <td><select data-h="${esc(h.id)}" data-f="kind" aria-label="Soort">${opt('zaal','Zaal',h.kind)}${opt('kracht','Krachthonk',h.kind)}</select></td>
+  <td><input data-h="${esc(h.id)}" data-f="parts" value="${esc(h.parts.map(p=>p.name).join(', '))}" style="width:130px" aria-label="Delen, met komma"></td>
+  <td>${h.kind==='kracht'?'':`<input data-h="${esc(h.id)}" data-f="groups" value="${esc((h.groups||[]).map(g=>g.parts.map(id=>(h.parts.find(p=>p.id===id)||{}).name).filter(Boolean).join('+')).join(', '))}" placeholder="bijv. 1a+1b, 2a+2b" style="width:150px" aria-label="Helften">`}</td>
+  <td><select data-h="${esc(h.id)}" data-f="cap" aria-label="Teams tegelijk">${[1,2,3,4].map(v=>opt(v,v,h.cap||1)).join('')}</select></td>
+  <td><button class="sm ib plain dst" data-delhall="${esc(h.id)}" aria-label="Zaal verwijderen" title="Zaal verwijderen">${ic('trash')}</button></td></tr>`).join('')}
+  </tbody></table></div><div class="cell" style="border-top:1px solid var(--sep)"><button class="sm plain" id="b-addhall">${ic('plus')}Zaal toevoegen</button></div></div>
+  <p class="gf">Een hele zaal gebruikt alle delen. Bij een zaal met helften (bijv. 1a+1b, 2a+2b) is een halve zaal één helft en een kwart zaal één deel. “Teams tegelijk” is hoeveel teams een deel tegelijk mogen gebruiken.</p>
+  <div style="max-width:780px">${grp('Rooster',
+    cell('Begint om',`<select data-set="start">${timeOpts(S.set.start,900,1200)}</select>`)+
+    cell('Eindigt om',`<select data-set="end">${timeOpts(S.set.end,1080,1410)}</select>`)+
+    cell('Dagen',`<select data-set="days">${opt(5,'Maandag t/m vrijdag',S.set.days)}${opt(6,'Maandag t/m zaterdag',S.set.days)}${opt(7,'Hele week',S.set.days)}</select>`))}
+  ${grp('Voorkeuren van de planner',
+    cell('Dagen achter elkaar vermijden',`<input type="number" min="0" max="500" step="10" data-set="wRest" value="${S.set.wRest}">`)+
+    cell('Trainer tegelijk bij twee teams vermijden',`<input type="number" min="0" max="500" step="10" data-set="wTrainer" value="${S.set.wTrainer}">`)+
+    cell('Compact plannen',`<input type="number" min="0" max="500" step="5" data-set="wComp" value="${S.set.wComp??15}">`,'Per leeg half uur tussen trainingen')+
+    cell('Jeugd vóór senioren',`<select data-set="youthFirst">${opt(1,'Aan',S.set.youthFirst??1)}${opt(0,'Uit',S.set.youthFirst??1)}</select>`,'Jeugd begint en eindigt op een dag niet later dan de senioren (volgens de leeftijdsgroep van het team)')+
+    cell('Team apart laten trainen',`<input type="number" min="0" max="1000" step="10" data-set="wApart" value="${S.set.wApart??80}">`,'Per keer dat een team apart traint; alleen waar dat mag')+
+    cell('Uitwijken naar kleiner zaaldeel',`<input type="number" min="0" max="1000" step="10" data-set="wFlex" value="${S.set.wFlex??100}">`,'Per training die uitwijkt; alleen bij trainingen waar dat mag')+
+    cell('Leeg zaaldeel ernaast',`<input type="number" min="0" max="500" step="5" data-set="wNb" value="${S.set.wNb??30}">`,'Per half uur dat een wens voor een leeg deel of de hele zaal niet lukt'),
+    'Hoe hoger het getal, hoe harder de planner dit probeert te vermijden. Harde eisen zoals dubbele boekingen en tijdvensters gaan altijd voor.')}</div>
+  <h3 class="gh">Beschikbaarheid</h3>${availCard()}
+  <p class="gf">Kies per zaal en per dag van hoe laat tot hoe laat hij beschikbaar is, of kies Dicht. “Afwijkend” betekent dat de tijden per zaaldeel of tussendoor verschillen; dat pas je aan in het raster hieronder.</p>
+  <details class="mini" data-mk="avgrid" style="margin:10px 16px 0"><summary>Per zaaldeel en per half uur aanpassen</summary></details>
+  <div class="avgw"><div class="card flush" style="margin-top:8px"><div class="scroll">${grid('avail')}</div></div>
+  <p class="gf">Tik of sleep over vakjes. Rood is niet beschikbaar.</p></div>`;
+}
+
+function vControle(){
+  const g=l=>E.iss.filter(x=>x.lvl===l);
+  const li=x=>`<div class="cell iss ${x.lvl}"><span class="ind"></span><span class="k"><button class="lk" data-id="${esc(x.ids[0])}" style="color:var(--ink);font-weight:400">${esc(x.msg)}</button></span>${x.key?`<button class="sm" data-acc="${esc(x.key)}">Klopt, mag tegelijk</button>`:''}${ic('right','mute')}</div>`;
+  const sec=(t,l,emp)=>{const a=g(l);return `<h3 class="gh">${t}${a.length?` <span class="tag ${l==='fout'?'r':l==='let'?'o':'b'}">${a.length}</span>`:''}</h3><div class="grp">${a.length?a.map(li).join(''):`<div class="cell"><span class="ok">${ic('check')}</span><span class="k mute">${emp}</span></div>`}</div>`};
+  return `<div style="max-width:900px">${sec('Fouten','fout','Geen fouten: geen dubbele boekingen en alles past binnen zaaltijd en tijdvensters.')}
+  ${sec('Trainer bij twee teams tegelijk','trainer','Geen trainer staat tegelijk bij twee teams, of alles is bevestigd.')}
+  ${sec('Aandachtspunten','let','Geen aandachtspunten.')}
+  ${S.accepted.length?`<h3 class="gh">Bevestigd</h3><div class="grp">${S.accepted.map(k=>{const [n,...ts]=k.split('|');return `<div class="cell"><span class="k">Trainer ${esc(n)} mag ${esc(ts.join(' en '))} tegelijk trainen</span><button class="sm" data-unacc="${esc(k)}">Intrekken</button></div>`}).join('')}</div>`:''}
+  <p class="gf">Tik op een melding om die training te openen.</p></div>`;
+}
+
+function render(){
+  C=ctx();
+  for(const k of Object.keys(S.plan))if(!C.byId.has(k))delete S.plan[k];
+  E=evaluate(C,S.plan,true);
+  if(!TABS.some(x=>x[0]===tab))tab='rooster';
+  const v={rooster:vRooster,teams:vTeams,trainers:vTrainers,zalen:vZalen,varianten:vVar,controle:vControle}[tab]();
+  const y=scrollY,om=[...document.querySelectorAll('details.mini[open][data-mk]')].map(d=>d.dataset.mk),l=$('.list'),ls=l?[l.scrollTop,l.scrollLeft]:null;
+  app.innerHTML=`<div class="shell">${side()}<div class="mc">${bar()}<main>${v}</main></div></div>`;
+  om.forEach(k=>{const d=document.querySelector(`details.mini[data-mk="${CSS.escape(k)}"]`);if(d)d.open=true});
+  const l2=$('.list');if(l2&&ls){l2.scrollTop=ls[0];l2.scrollLeft=ls[1]}
+  scrollTo(0,y);
+}
+function soft(){
+  C=ctx();E=evaluate(C,S.plan,true);
+  const sd=$('#side');if(sd)sd.outerHTML=side();const b=$('#bar');if(b)b.outerHTML=bar();
+  if(tab==='teams'&&selTeam){const t=C.tmap.get(selTeam);if(t){document.querySelectorAll(`.li[data-sel="${CSS.escape(t.id)}"]`).forEach(el=>{el.querySelector('.dot').style.background=t.color;el.querySelector('.n').textContent=t.name;el.querySelector('.s').textContent=sesSummary(t)});const h=$('#dh');if(h)h.outerHTML=dHead(t)}}
+}
+function pick(){if(innerWidth<900){const d=$('.det');if(d)d.scrollIntoView({block:'start'});scrollBy(0,-70)}else scrollTo(0,0)}
+
+// ---------- dialogs ----------
+const ov=$('#ov'),dlg=$('#dlg');
+function modal(html){dlg.innerHTML=html;ov.classList.add('on');const f=dlg.querySelector('select,button');f&&f.focus()}
+function closeModal(){ov.classList.remove('on');dlg.innerHTML=''}
+ov.addEventListener('click',e=>{if(e.target===ov&&!solving)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!solving)closeModal();if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo()}});
+let tt;
+function toast(msg,act){const t=$('#toast');t.innerHTML='<span></span>';t.firstChild.textContent=msg;if(act){const b=document.createElement('button');b.textContent=act[0];b.onclick=()=>{t.classList.remove('on');act[1]()};t.append(b)}t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),act?7000:3500)}
+
+function openEdit(id){
+  const i=C.byId.get(id);if(!i)return;
+  const a=S.plan[id]||{d:0,t:Math.max(i.from,S.set.start),p:i.opts[0]||[],pin:false};
+  const its=E.iss.filter(x=>x.ids.includes(id));
+  const pk=a.p.join('+'),s=i.s,kr=s.type==='kracht',lo=locs(),own=C.tmap.get(s.teams[0]);
+  modal(`<h3>${esc(tname(i))}</h3><p class="hint">${TYPES[s.type]} · ${i.dur} min${fullTxt(s)?' · '+fullTxt(s):''} · tijdvenster ${tm(i.from)}–${tm(i.to)}${i.tr.size?' · trainer: '+esc([...i.tr.values()].join(', ')):''}</p>
+  ${its.length?`<ul class="isl" style="margin-bottom:6px">${its.map(x=>`<li class="iss ${x.lvl}"><span class="ind" style="width:9px;height:9px;border-radius:50%;flex:none"></span><span>${esc(x.msg)}</span></li>`).join('')}</ul>`:''}
+  <div class="gh" style="margin:18px 0 8px">Deze keer</div>
+  <div class="fls"><label class="fl"><span>Dag</span><select id="e-d">${Array.from({length:C.nd},(_,d)=>opt(d,DAY[d],a.d)).join('')}</select></label>
+  <label class="fl"><span>Begintijd</span><select id="e-t">${timeOpts(a.t,S.set.start,S.set.end-i.dur)}</select></label>
+  <label class="fl"><span>Plek</span><select id="e-p">${i.opts.map(o=>opt(o.join('+'),where(C,{p:o})+(o.length>1?' ('+o.map(x=>partName(C,x)).join('+')+')':''),pk)).join('')}</select></label></div>
+  ${s.fullAt==='auto'&&s.full&&s.type!=='heel'?`<div class="fls" style="margin-top:10px"><label class="fl"><span>Hele zaal (${s.full} min) vanaf</span><select id="e-fo">${Array.from({length:Math.max(0,i.dur-s.full)/30+1},(_,k)=>opt(k*30,'+'+(k*30)+' min na de start',Math.min(a.fo||0,i.dur-s.full))).join('')}</select></label></div>`:''}
+  <label class="swl" style="margin-bottom:0"><span>Vastzetten<small>Dag en begintijd worden ook bij het team ingesteld; de planner houdt ze aan</small></span><input type="checkbox" class="tg" id="e-pin"${a.pin?' checked':''}></label>
+  <div id="e-trs"><div class="gh" style="margin:18px 0 8px">Training${s.count>1?` (alle ${s.count}×)`:''}</div>
+  <div class="fls">${kr?'':`<label class="fl"><span>Zaaldeel</span><select id="e-type">${Object.entries(TYPES).filter(([v])=>v!=='kracht').map(([v,l])=>opt(v,l,s.type)).join('')}</select></label>`}
+  <label class="fl"><span>Duur</span><select id="e-dur">${(kr?[30,60,90,120]:[30,60,90,120,150,180]).map(v=>opt(v,v+' min',s.dur)).join('')}</select></label>
+  ${kr?'':`<label class="fl"><span>Locatie</span><select id="e-loc">${opt('','Maakt niet uit',s.loc)}${lo.map(l=>opt(l,l,s.loc)).join('')}</select></label>`}
+  ${(s.type==='kwart'||s.type==='derde'||s.type==='half')?`<label class="fl"><span>Deel op hele zaal</span><select id="e-full">${fullOpts(s)}</select></label>${s.full?`<label class="fl"><span>Hele zaal is</span><select id="e-freq">${opt('','Moet',s.fullReq||'')}${opt('liefst','Liefst (wens)',s.fullReq||'')}</select></label>`:''}<label class="fl"><span>Leeg deel ernaast</span><select id="e-nb">${nbOpts(s)}</select></label>`:''}
+  <label class="fl"><span>Aantal per week</span><select id="e-cnt">${[1,2,3,4,5].map(v=>opt(v,v+'×',s.count)).join('')}</select></label></div>
+  <p class="hint" style="margin:8px 0 0">Wijzigingen hier gelden direct voor ${s.count>1?'alle trainingen':'de training'} van ${esc(own?.name||'')}${s.teams.length>1?' (samen met '+esc(s.teams.slice(1).map(x=>C.tmap.get(x)?.name).filter(Boolean).join(', '))+')':''}. <button class="lk" id="e-team">Alle instellingen van ${esc(own?.name||'')}</button></p>
+  </div><div class="dacts">${S.plan[id]?'<button class="dst" id="e-rm" style="margin-right:auto">Uit rooster halen</button>':''}<button id="e-cancel">Sluiten</button><button class="pri" id="e-ok">Toepassen</button></div>`);
+  if(i.apart){const src=i.src,oth=src.teams.filter(x=>x!==i.apart.id).map(x=>C.tmap.get(x)?.name).filter(Boolean).join(', ');
+    $('#e-trs').innerHTML=`<div class="gh" style="margin:18px 0 8px">Apart trainen</div><p class="hint" style="margin:0">De planner laat ${esc(i.apart.name)} deze keer apart trainen op een ${TYPES[src.apartType||'half'].toLowerCase()}, in plaats van samen met ${esc(oth)}. Dat mag omdat het bij de samen-training zo is ingesteld.</p><div class="fls" style="margin-top:10px"><button id="e-merge">Weer samen laten trainen</button></div>`;
+    $('#e-merge').onclick=()=>{snap();const o=src.out||{};o[i.k]=(o[i.k]||[]).filter(x=>x!==i.apart.id);if(!o[i.k].length)delete o[i.k];src.out=o;if(!Object.keys(o).length)delete src.out;delete S.plan[id];closeModal();changed()}}
+  ['e-d','e-t','e-p'].forEach(x=>{const el=$('#'+x);if(el)el.addEventListener('change',()=>{$('#e-pin').checked=true})});
+  $('#e-ok').onclick=()=>{snap();const nd=+$('#e-d').value,nt=+$('#e-t').value,pin=$('#e-pin').checked;S.plan[id]={d:nd,t:nt,p:$('#e-p').value.split('+'),pin};
+    if(i.apart){closeModal();return changed()}
+    s.fix=s.fix||[];const of=s.fix[i.k];s.fix[i.k]=pin?{d:nd,t:nt}:(of&&of.d!=null?{d:nd}:null);while(s.fix.length&&!s.fix[s.fix.length-1])s.fix.pop();if(!s.fix.length)delete s.fix;const fo=$('#e-fo');if(fo)S.plan[id].fo=+fo.value;closeModal();changed()};
+  const rm=$('#e-rm');if(rm)rm.onclick=()=>{snap();delete S.plan[id];closeModal();changed()};
+  $('#e-cancel').onclick=closeModal;
+  const etb=$('#e-team');if(etb)etb.onclick=()=>{closeModal();selTeam=s.teams[0];teamView='detail';if(tab!=='teams')location.hash='teams';else{render();pick()}};
+  const setS=(f,v)=>{snap();
+    if(f==='count'){const keep=Object.keys(S.plan).filter(k=>k.startsWith(s.id+'#'));s.count=v;keep.forEach(k=>{if(+k.split('#')[1]>=v)delete S.plan[k]})}
+    else if(f==='full')setFull(s,v);
+    else if(f==='nb')setNb(s,v);
+    else if(f==='fullReq'){if(v)s.fullReq=v;else delete s.fullReq}
+    else{s[f]=v;if(f==='dur'&&s.full>=s.dur)setFull(s,'')}
+    if(f==='type'||f==='loc'){const us=unitSets(s);Object.keys(S.plan).filter(k=>k.startsWith(s.id+'#')).forEach(k=>{const P=S.plan[k];if(!us.some(o=>o.join('+')===P.p.join('+'))){if(us.length)P.p=us[0];else delete S.plan[k]}})}
+    changed();
+    const nid=s.id+'#'+Math.min(i.k,s.count-1);if(C.byId.has(nid))openEdit(nid);else closeModal();
+    toast('Training aangepast')};
+  [['e-full','full',v=>v],['e-nb','nb',v=>v],['e-freq','fullReq',v=>v],['e-type','type',v=>v],['e-dur','dur',v=>+v],['e-loc','loc',v=>v],['e-cnt','count',v=>+v]].forEach(([el,f,cv])=>{const x=$('#'+el);if(x)x.onchange=()=>setS(f,cv(x.value))});
+}
+
+function openReset(){
+  const nf=S.sessions.reduce((n,x)=>n+(x.fix||[]).filter(f=>f&&f.d!=null).length,0),np=Object.keys(S.plan).length;
+  const choices=[
+    ['plan','Rooster leegmaken',`Haalt alle ${np} ingedeelde trainingen uit het rooster. Teams, trainingen en vaste dagen blijven staan.`],
+    ['fix','Rooster leegmaken en vaste dagen wissen',`Zoals hierboven, en wist ook de ${nf} vaste dag${nf===1?'':'en'} en tijd${nf===1?'':'en'} bij de teams. De planner kiest daarna alles zelf.`],
+    ['all','Helemaal opnieuw beginnen','Wist alle teams, trainingen, trainers en varianten. Zalen, beschikbaarheid en instellingen blijven staan.']];
+  modal(`<h3>Opnieuw beginnen</h3><p class="hint">Kies wat je wilt wissen. Je kunt het daarna nog ongedaan maken, en pas na Opslaan is het definitief.</p>
+  <div class="opts">${choices.map(([k,l,d])=>`<button data-rs="${k}" style="flex-direction:column;align-items:flex-start;white-space:normal;text-align:left;gap:2px"><b style="color:${k==='all'?'var(--red)':'var(--blue)'}">${l}</b><small style="margin:0;color:var(--mute);font-weight:400">${d}</small></button>`).join('')}</div>
+  <div id="rs-ok"></div><div class="dacts"><button class="plain" id="rs-cancel">Annuleren</button></div>`);
+  $('#rs-cancel').onclick=closeModal;
+  dlg.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const k=b.dataset.rs,c=choices.find(x=>x[0]===k);
+    $('#rs-ok').innerHTML=`<div class="note" style="margin:14px 0 0"><span>Weet je het zeker? <b>${c[1]}</b>.</span></div><div class="dacts" style="margin-top:10px"><button class="pri" id="rs-go" style="background:var(--red)">${c[1]}</button></div>`;
+    $('#rs-go').onclick=()=>{snap();
+      if(k==='plan'||k==='fix')S.plan={};
+      if(k==='fix')S.sessions.forEach(x=>delete x.fix);
+      if(k==='all'){S.plan={};S.teams=[];S.sessions=[];S.extraTrainers=[];S.trainerInfo={};S.variants=[];S.accepted=[];selTeam=null;selTr=null}
+      closeModal();changed();toast(c[1]+': gedaan',['Ongedaan maken',undo])}});
+}
+let solving=false;
+function openSolve(){
+  const pins=Object.values(S.plan).filter(a=>a.pin).length;
+  modal(`<h3>Automatisch indelen</h3><p class="hint">De planner zoekt een rooster zonder dubbele boekingen, binnen de beschikbare zaaltijd en de tijdvensters, met zo min mogelijk trainingen op opeenvolgende dagen en zo min mogelijk trainers die twee teams tegelijk hebben. ${pins?`${pins} vastgezette training${pins>1?'en blijven':' blijft'} staan.`:'Zet eerst trainingen vast als je die wilt houden.'}</p>
+  <div class="opts"><button class="pri" id="s-opt">${ic('spark')}Huidig rooster verbeteren</button><button id="s-new">${ic('cal')}Helemaal opnieuw indelen</button><button id="s-deep">${ic('spark')}Blijven puzzelen tot het beste rooster</button></div><p class="hint" style="margin:10px 0 0">Blijven puzzelen probeert steeds opnieuw, vanaf nul en vanaf het beste rooster tot nu toe, en stopt pas als een aantal rondes achter elkaar niets beters oplevert. Dat kan een paar minuten duren; je kunt altijd stoppen en het beste houden.</p><div class="dacts"><button class="plain" id="s-cancel">Annuleren</button></div>`);
+  $('#s-cancel').onclick=closeModal;
+  const go=async scratch=>{
+    solving=true;
+    modal(`<h3>Bezig met indelen…</h3><p class="hint">Dit duurt een paar seconden.</p><div class="bar"><i id="s-bar"></i></div><div class="dacts"><button id="s-stop">Stoppen en beste houden</button></div>`);
+    $('#s-stop').onclick=()=>{stopReq=true};
+    const before=E.cost;
+    stopAll=false;$('#s-stop').onclick=()=>{stopReq=true;stopAll=true};
+    const hasAp=S.sessions.some(s=>(s.apart||[]).length&&s.teams.length>1),sb=f=>{const b=$('#s-bar');if(b)b.style.width=Math.round(f*100)+'%'};
+    const r=await solve(scratch,f=>sb(hasAp?f*.6:f));
+    let res={S:null,cost:r.cost};
+    if(hasAp&&!stopAll){res=await splitSearch(r.P,r.cost,(m,f)=>{const h=dlg.querySelector('.hint');if(h)h.textContent=m+'…';sb(.6+f*.4)})}
+    solving=false;closeModal();
+    if(!scratch&&res.cost>=before){toast('Geen betere indeling gevonden; het rooster is niet veranderd');return}
+    snap();if(res.S)S=res.S;else S.plan=r.P;changed();
+    const n=E.iss.filter(x=>x.lvl==='fout').length,w=E.iss.filter(x=>x.lvl!=='fout').length;
+    const ap=C.inst.filter(i=>i.apart&&S.plan[i.id]).map(i=>i.apart.name);
+    toast(`Klaar: ${n} fout${n===1?'':'en'}, ${w} aandachtspunt${w===1?'':'en'}${ap.length?' · apart: '+ap.join(', '):''}`,['Ongedaan maken',undo]);
+  };
+  $('#s-opt').onclick=()=>go(false);$('#s-new').onclick=()=>go(true);
+  $('#s-deep').onclick=async()=>{
+    solving=true;stopAll=false;
+    modal(`<h3>Puzzelen…</h3><p class="hint" id="s-st">Ronde 1</p><div class="bar"><i id="s-bar"></i></div><p class="hint" id="s-best" style="margin-top:10px"></p><div class="dacts"><button id="s-stop">Stoppen en beste houden</button></div>`);
+    $('#s-stop').onclick=()=>{stopReq=true;stopAll=true};
+    const S0=S,before=E.cost,hasAp=S.sessions.some(s=>(s.apart||[]).length&&s.teams.length>1);
+    const sb=f=>{const b=$('#s-bar');if(b)b.style.width=Math.round(f*100)+'%'},st=t=>{const h=$('#s-st');if(h)h.textContent=t};
+    const score=X=>{const s0=S;S=X;try{const E2=evaluate(ctx(),X.plan,true);return {f:E2.iss.filter(x=>x.lvl==='fout').length,w:E2.iss.filter(x=>x.lvl!=='fout').length}}finally{S=s0}};
+    let best={S:clone(S0),cost:before},stale=0,round=0;const MAXSTALE=6,MAXR=40;
+    const show=()=>{const sc=score(best.S);const h=$('#s-best');if(h)h.textContent=`Beste tot nu toe: ${sc.f} fout${sc.f===1?'':'en'}, ${sc.w} aandachtspunt${sc.w===1?'':'en'} (score ${Math.round(best.cost)})`};
+    show();
+    try{while(!stopAll&&stale<MAXSTALE&&round<MAXR){round++;const scratch=round%2===1;
+      st(`Ronde ${round} · ${scratch?'vanaf nul':'verder vanaf het beste'} · ${stale} ronde${stale===1?'':'s'} zonder verbetering`);
+      S=clone(best.S);const r=await solve(scratch,f=>sb(hasAp?f*.6:f),round>2?200000:0);
+      let cand=clone(S);cand.plan=r.P;let cost=r.cost;
+      if(hasAp&&!stopAll){S=cand;const res=await splitSearch(r.P,r.cost,(m,f)=>{st(`Ronde ${round} · ${m}`);sb(.6+f*.4)});cand=res.S;cost=res.cost}
+      if(cost<best.cost-.5){best={S:cand,cost};stale=0;show()}else stale++;
+      if(best.cost<=0)break}}
+    finally{S=S0;solving=false}
+    closeModal();
+    if(best.cost>=before){toast(`Na ${round} rondes niets beters gevonden; dit rooster is het beste dat de planner vindt`);return}
+    snap();S=best.S;changed();
+    const n=E.iss.filter(x=>x.lvl==='fout').length,w=E.iss.filter(x=>x.lvl!=='fout').length;
+    toast(`Klaar na ${round} rondes: ${n} fout${n===1?'':'en'}, ${w} aandachtspunt${w===1?'':'en'}`,['Ongedaan maken',undo]);
+  };
+}
+
+// ---------- export ----------
+function tableData(){
+  const rows=[['Dag','Veld',...C.sl.map(tm)]],bset=new Set(S.blocked),cells=new Map();
+  for(const i of C.inst){const a=S.plan[i.id];if(!a)continue;for(const [p,t0,t1] of occ(C,i,a))for(let t=t0;t<t1;t+=30){const k=a.d+'|'+p+'|'+t;(cells.get(k)||cells.set(k,[]).get(k)).push(i)}}
+  const meta=[];
+  for(let d=0;d<C.nd;d++)C.ps.forEach((p,r)=>{const row=[r?'':DAY[d],p.name],m=[null,null];for(const t of C.sl){const k=d+'|'+p.id+'|'+t,c=cells.get(k);row.push(c?[...new Set(c.map(i=>i.label))].join('/'):'');m.push(c?c[0].teams[0].color:bset.has(k)?'#e8392a':null)}rows.push(row);meta.push(m)});
+  return {rows,meta};
+}
+function teamData(){
+  const rows=[['Team','Trainers','Dag','Van','Tot','Zaal','Samen met']];
+  for(const t of S.teams)for(const i of (C.teamInst.get(t.id)||[]).slice().sort((x,y)=>(S.plan[x.id]?.d??9)-(S.plan[y.id]?.d??9)||(S.plan[x.id]?.t??0)-(S.plan[y.id]?.t??0))){const a=S.plan[i.id];rows.push([t.name,[...i.tr.values()].join(', '),a?DAY[a.d]:'niet ingedeeld',a?tm(a.t):'',a?tm(a.t+i.dur):'',a?where(C,a):'',i.teams.filter(u=>u!==t).map(u=>u.name).join(', ')])}
+  return rows;
+}
+const csv=rows=>'﻿'+rows.map(r=>r.map(v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n');
+let XL=null;
+function loadXL(){return XL||(XL=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';s.onload=()=>res(window.XLSX);s.onerror=()=>{XL=null;rej(new Error('laden mislukt'))};document.head.append(s)}))}
+async function xlsx(){
+  const X=await loadXL(),wb=X.utils.book_new();
+  const {rows,meta}=tableData(),ws=X.utils.aoa_to_sheet(rows);
+  ws['!cols']=[{wch:12},{wch:9},...C.sl.map(()=>({wch:9}))];
+  rows.forEach((r,ri)=>r.forEach((v,ci)=>{const ref=X.utils.encode_cell({r:ri,c:ci});if(!ws[ref])ws[ref]={t:'s',v:''};const st={font:{name:'Arial',sz:10,bold:ri===0||ci<2},border:{top:{style:'thin',color:{rgb:'BBBBBB'}},bottom:{style:'thin',color:{rgb:'BBBBBB'}},left:{style:'thin',color:{rgb:'BBBBBB'}},right:{style:'thin',color:{rgb:'BBBBBB'}}}};
+    let bg=ri===0||ci<2?'#FBE7A6':meta[ri-1]&&meta[ri-1][ci];if(bg){st.fill={patternType:'solid',fgColor:{rgb:bg.slice(1).toUpperCase()}};if(ri&&ci>=2)st.font.color={rgb:txtColor(bg).slice(1).toUpperCase()}}ws[ref].s=st}));
+  X.utils.book_append_sheet(wb,ws,'Rooster');
+  const t=X.utils.aoa_to_sheet(teamData());t['!cols']=[{wch:12},{wch:24},{wch:12},{wch:7},{wch:7},{wch:12},{wch:16}];
+  X.utils.book_append_sheet(wb,t,'Per team');
+  return new Uint8Array(X.write(wb,{type:'array',bookType:'xlsx'}));
+}
+async function openExport(){
+  const dl=await DLP;
+  modal(`<h3>Exporteren</h3><p class="hint">${dl?'Download het rooster als Excel-bestand (met kleuren, plus een tabblad per team) of als CSV. ':'Downloaden kan in deze weergave niet. '}Kopiëren zet het rooster op het klembord; plak het in Excel of Google Sheets.</p>
+  <div class="opts">${dl?`<button class="pri" id="x-xl">${ic('save')}Excel-bestand<small style="color:#ffffffc0">met kleuren</small></button><button id="x-csv">${ic('save')}Rooster als CSV</button><button id="x-tcsv">${ic('save')}Per team als CSV</button>`:''}<button id="x-copy">${ic('copy')}Rooster kopiëren</button><button id="x-tcopy">${ic('copy')}Per team kopiëren</button></div><div class="dacts"><button class="plain" id="x-close">Sluiten</button></div>`);
+  const save=async(name,data)=>{try{await dl.save({filename:name,data});toast('Bestand opgeslagen')}catch(e){toast(e&&e.code==='declined'?'Download geannuleerd':'Downloaden lukte niet: '+(e&&e.message||e))}};
+  const copy=async rows=>{try{await navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'));toast('Gekopieerd, plak het in je spreadsheet')}catch(e){toast('Kopiëren lukte niet in deze browser')}};
+  if(dl){$('#x-xl').onclick=async()=>{try{const d=await xlsx();await save('zaalindeling.xlsx',d)}catch(e){toast('Excel maken lukte niet: '+e.message)}};
+    $('#x-csv').onclick=()=>save('zaalindeling-rooster.csv',csv(tableData().rows));
+    $('#x-tcsv').onclick=()=>save('zaalindeling-per-team.csv',csv(teamData()))}
+  $('#x-copy').onclick=()=>copy(tableData().rows);$('#x-tcopy').onclick=()=>copy(teamData());$('#x-close').onclick=closeModal;
+}
+
+// ---------- save ----------
+function buildDoc(){
+  const json=JSON.stringify(S).replace(/</g,'\\u003c');
+  const head=`<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Zaalindeling handbal</title>\n${document.querySelector('meta[name="claude:search"]').outerHTML}\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">\n<style id="css">${$('#css').textContent}<\/style>`;
+  return `<!DOCTYPE html>\n<html lang="nl">\n<head>\n${head}\n</head>\n<body>\n<div id="app"><p style="padding:24px">Planner laden…</p></div>\n<div id="ov"><div id="dlg" role="dialog" aria-modal="true"></div></div>\n<div id="toast" role="status"></div>\n<script type="application/json" id="data">${json}<\/script>\n<script id="main">${$('#main').textContent}<\/script>\n</body>\n</html>\n`;
+}
+async function save(){
+  const a=await Promise.race([ART,new Promise(r=>setTimeout(()=>r(null),8000))]);
+  if(!a){toast('Opslaan kan hier niet; je wijzigingen staan alleen in deze browser');return}
+  S.savedAt=Date.now();
+  try{await a.publish(buildDoc());dirty=false;try{localStorage.removeItem(LS)}catch(e){}toast('Opgeslagen')}
+  catch(e){const c=e&&e.code;toast(c==='not_writer'||c==='not_granted'?'Je kunt dit rooster alleen bekijken':c==='conflict'?'Iemand anders sloeg tegelijk op; de pagina laadt opnieuw':'Opslaan lukte niet: '+(e&&e.message||c||e))}
+}
+
+// ---------- events ----------
+addEventListener('hashchange',()=>{tab=location.hash.slice(1)||'rooster';render();scrollTo(0,0)});
+app.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.team'))d.open?openTeams.add(d.dataset.team):openTeams.delete(d.dataset.team)},true);
+app.addEventListener('click',e=>{
+  const el=e.target.closest('button,td.b');if(!el)return;
+  const ds=el.dataset;
+  if(el.id==='b-undo')return undo();
+  if(el.id==='b-save')return save();
+  if(el.id==='b-solve')return openSolve();
+  if(el.id==='b-reset')return openReset();
+  if(el.id==='b-exp')return openExport();
+  if(ds.id&&!el.closest('#dlg'))return openEdit(ds.id);
+  if(el.id==='b-addteam'){snap();const id=uid('t'),cols=['#ff9f0a','#34c759','#5ac8fa','#af52de','#ff2d55','#ffcc00','#5856d6','#64d2ff'];S.teams.push({id,name:'Nieuw team',color:cols[S.teams.length%cols.length],from:S.set.start,to:S.set.end,rest:1,trainers:'',notWith:[]});S.sessions.push({id:uid('s'),teams:[id],dur:60,type:'half',loc:'',count:2,link:null,mode:'voor'});selTeam=id;teamView='detail';tq='';changed();pick();const n=$('input[data-f="name"]');if(n){n.focus();n.select()}return}
+  if(ds.sel){selTeam=ds.sel;if(ds.go||tab!=='teams'){teamView='detail'}if(tab!=='teams'){location.hash='teams';return}render();return pick()}
+  if(ds.seltr){selTr=ds.seltr;if(ds.go)trView='detail';render();return pick()}
+  if(ds.seg){const [k,v]=ds.seg.split(':');if(k==='teams')teamView=v;else trView=v;return render()}
+  if(ds.avcopy){const h=S.halls.find(x=>x.id===ds.avcopy);if(!h)return;snap();const r=hallDay(h,0);
+    for(let d=1;d<C.nd;d++)setHallDay(h,d,r.closed?null:r.from,r.to);changed();return toast(`${h.name}: alle dagen gelijk aan maandag`,['Ongedaan maken',undo])}
+  if(ds.tclr){const t=S.teams.find(x=>x.id===ds.tclr);if(!t)return;snap();
+    t.noDays=[];t.notWith=[];t.rest=1;S.teams.forEach(u=>{if(u.notWith)u.notWith=u.notWith.filter(x=>x!==t.id)});
+    const own=S.sessions.filter(x=>x.teams[0]===t.id),ids=new Set(own.map(x=>x.id));
+    own.forEach(x=>{delete x.fix;setFull(x,'');if(x.mode==='tegelijk'){x.link=null;x.mode='voor'}});
+    S.sessions.forEach(x=>{if(x.mode==='tegelijk'&&ids.has(x.link)){x.link=null;x.mode='voor'}});
+    for(const k in S.plan)if(ids.has(k.split('#')[0]))S.plan[k].pin=false;
+    changed();return toast(`Voorkeuren van ${t.name} gewist`,['Ongedaan maken',undo])}
+  if(ds.delteam){if(selTeam===ds.delteam)selTeam=null;snap();const id=ds.delteam,nm=C.tmap.get(id).name;S.teams=S.teams.filter(t=>t.id!==id);S.sessions=S.sessions.filter(s=>s.teams[0]!==id);S.sessions.forEach(s=>s.teams=s.teams.filter(x=>x!==id));S.teams.forEach(t=>t.notWith=(t.notWith||[]).filter(x=>x!==id));changed();return toast(nm+' verwijderd',['Ongedaan maken',undo])}
+  if(ds.addses){snap();const k=ds.type==='kracht';S.sessions.push({id:uid('s'),teams:[ds.addses],dur:60,type:k?'kracht':'heel',loc:k?(S.halls.find(h=>h.kind==='kracht')?.loc||''):(ds.loc||''),count:1,link:null,mode:'voor'});return changed()}
+  if(ds.delses){snap();const id=ds.delses;S.sessions=S.sessions.filter(s=>s.id!==id);S.sessions.forEach(s=>{if(s.link===id)s.link=null});changed();return toast('Training verwijderd',['Ongedaan maken',undo])}
+  if(ds.tmove){const i=S.teams.findIndex(t=>t.id===ds.tmove),j=i+(+ds.dir);if(j<0||j>=S.teams.length)return;snap();const [t]=S.teams.splice(i,1);S.teams.splice(j,0,t);return changed()}
+  if(ds.dupteam){snap();const o=S.teams.find(t=>t.id===ds.dupteam),id=uid('t'),nt={...clone(o),id,name:o.name+' (kopie)'};S.teams.splice(S.teams.indexOf(o)+1,0,nt);const map={};const own=S.sessions.filter(s=>s.teams[0]===o.id);own.forEach(s=>map[s.id]=uid('s'));own.forEach(s=>S.sessions.push({...clone(s),id:map[s.id],teams:[id],link:s.link?(map[s.link]||null):null}));selTeam=id;changed();pick();return toast(nt.name+' gemaakt, met dezelfde trainingen')}
+  if(ds.trdel){const n=ds.trdel;snap();selTr=null;if(S.trainerInfo)delete S.trainerInfo[lc(n)];S.teams.forEach(t=>{if(t.trN)delete t.trN[lc(n)]});S.teams.forEach(t=>setTr(t,trKeys(t).filter(x=>lc(x)!==lc(n))));S.extraTrainers=(S.extraTrainers||[]).filter(x=>lc(x)!==lc(n));changed();return toast(n+' verwijderd',['Ongedaan maken',undo])}
+  if(el.id==='b-props')return findProps();
+  if(ds.prop){const p=props&&props[+ds.prop];if(!p)return;snap();p.mut(S);changed();toast('Toegepast: '+p.txt,['Ongedaan maken',undo]);return findProps()}
+  if(el.id==='b-multi')return makeVariants(+$('#i-n').value);
+  if(ds.vcmp){cmpId=cmpId===ds.vcmp?null:ds.vcmp;return render()}
+  if(ds.vuse){const v=S.variants.find(x=>x.id===ds.vuse);snap();S.plan=clone(v.plan);changed();return toast(v.name+' is nu het huidige rooster',['Ongedaan maken',undo])}
+  if(ds.vdel){const v=S.variants.find(x=>x.id===ds.vdel);snap();S.variants=S.variants.filter(x=>x!==v);if(cmpId===v.id)cmpId=null;changed();return toast(v.name+' verwijderd',['Ongedaan maken',undo])}
+  if(ds.acc){snap();S.accepted.push(ds.acc);return changed()}
+  if(ds.unacc){snap();S.accepted=S.accepted.filter(k=>k!==ds.unacc);return changed()}
+  if(el.id==='b-addhall'){snap();S.halls.push({id:uid('h'),name:'Nieuwe zaal',loc:S.halls[0]?.loc||'Sporthal',kind:'zaal',cap:1,parts:[{id:uid('p'),name:'A'},{id:uid('p'),name:'B'}]});return changed()}
+  if(ds.delhall){snap();S.halls=S.halls.filter(h=>h.id!==ds.delhall);return changed()}
+});
+// samen trainen telt voor beide teams: eigen trainingen van het meetrainende team bijstellen
+function adjustOwn(uid2,delta,tpl){
+  const solo=()=>S.sessions.filter(x=>x.teams.length===1&&x.teams[0]===uid2&&x.type!=='kracht');
+  const trim=(x,c)=>{x.count=c;Object.keys(S.plan).forEach(k=>{if(k.startsWith(x.id+'#')&&+k.split('#')[1]>=c)delete S.plan[k]});if(x.fix)x.fix=x.fix.slice(0,c)};
+  let moved=0;
+  while(delta>0){const l=solo().sort((a,b)=>((a.fix||[]).some(f=>f&&f.d!=null))-((b.fix||[]).some(f=>f&&f.d!=null))||b.count-a.count);const x=l[0];if(!x)break;
+    const take=Math.min(x.count,delta);if(take===x.count){S.sessions=S.sessions.filter(y=>y!==x);S.sessions.forEach(y=>{if(y.link===x.id)y.link=null});Object.keys(S.plan).forEach(k=>{if(k.startsWith(x.id+'#'))delete S.plan[k]})}else trim(x,x.count-take);
+    delta-=take;moved-=take}
+  if(delta<0){const x=solo()[0];if(x)x.count=Math.min(5,x.count-delta);else S.sessions.push({id:uid('s'),teams:[uid2],dur:tpl?tpl.dur:60,type:tpl?tpl.type:'half',loc:tpl?tpl.loc:'',count:Math.min(5,-delta),link:null,mode:'voor'});moved=-delta}
+  return moved;
+}
+function setTogether(tid,uid2,n){snap();lastTog=tid;
+    const zs=()=>S.sessions.filter(x=>x.teams[0]===tid&&x.type!=='kracht');
+    let c=zs().filter(x=>x.teams.includes(uid2)).reduce((a,x)=>a+x.count,0);const c0=c,tpl=clone(zs()[0]||{});
+    while(c<n){const x=zs().find(x=>!x.teams.includes(uid2));if(!x)break;const need=n-c;
+      if(x.count<=need){x.teams.push(uid2);c+=x.count}else{const f=x.fix||[];x.count-=need;x.fix=f.slice(0,x.count);S.sessions.push({...clone(x),id:uid('s'),count:need,teams:[...x.teams,uid2],link:null,fix:f.slice(x.count)});c+=need}}
+    while(c>n){const x=zs().find(x=>x.teams.includes(uid2));if(!x)break;const ex=c-n;
+      if(x.count<=ex){x.teams=x.teams.filter(y=>y!==uid2);c-=x.count}else{const f=x.fix||[];x.count-=ex;x.fix=f.slice(0,x.count);S.sessions.push({...clone(x),id:uid('s'),count:ex,teams:x.teams.filter(y=>y!==uid2),link:null,fix:f.slice(x.count)});c-=ex}}
+    const mv=adjustOwn(uid2,c-c0,tpl);changed();
+    const u=S.teams.find(x=>x.id===uid2),a=S.teams.find(x=>x.id===tid).name,own=S.sessions.filter(x=>x.teams.length===1&&x.teams[0]===uid2&&x.type!=='kracht').reduce((a,x)=>a+x.count,0);
+    if(mv)toast(mv<0?`${u.name} traint ${n}× mee met ${a}. Dat telt als training, dus ${u.name} heeft nu nog ${own} eigen training${own===1?'':'en'}.`:`${u.name} heeft er ${mv} eigen training${mv===1?'':'en'} bij terug gekregen.`,['Ongedaan maken',undo]);
+}
+const setTr=(t,names)=>{t.trainers=names.join(', ')};
+const lc=s=>s.toLowerCase();
+app.addEventListener('submit',e=>{
+  if(e.target.id==='f-var'){e.preventDefault();const n=$('#i-var').value.trim()||('Variant '+((S.variants||[]).length+1));snap();(S.variants=S.variants||[]).push({id:uid('v'),name:n,plan:clone(S.plan),at:Date.now()});changed();return toast(n+' bewaard')}
+  if(e.target.id!=='f-tr')return;e.preventDefault();
+  const n=$('#i-tr').value.trim();if(!n)return;
+  if(trainerMap().some(x=>lc(x.name)===lc(n)))return toast(n+' staat al in de lijst');
+  snap();(S.extraTrainers=S.extraTrainers||[]).push(n);selTr=n;changed();
+  const i=$('#i-tr');i&&i.focus();toast(n+' toegevoegd. Kies nu de teams.');
+});
+app.addEventListener('change',e=>{
+  const el=e.target,ds=el.dataset,v=el.value;
+  if(ds.av){const h=S.halls.find(x=>x.id===ds.av),d=+ds.d;if(!h)return;snap();const r=hallDay(h,d);
+    if(ds.f==='from'){if(v==='x')setHallDay(h,d,null);else{const f=+v;let t=r.closed?S.set.end:r.to;if(t<=f)t=Math.min(S.set.end,f+60);setHallDay(h,d,f,t)}}
+    else setHallDay(h,d,r.from,+v);
+    return changed()}
+  if(ds.trt){const t=S.teams.find(x=>x.id===v),n=ds.trt;snap();
+    const names=trKeys(t).filter(x=>lc(x)!==lc(n));if(el.checked)names.push(n);setTr(t,names);
+    S.extraTrainers=(S.extraTrainers||[]).filter(x=>lc(x)!==lc(n));
+    if(!S.teams.some(u=>trKeys(u).some(x=>lc(x)===lc(n))))S.extraTrainers.push(n);
+    return changed()}
+  if(ds.trnum){const t=S.teams.find(x=>x.id===ds.u),k=lc(ds.trnum);snap();t.trN=t.trN||{};if(+v)t.trN[k]=+v;else delete t.trN[k];return changed()}
+  if(ds.addmate){if(!v)return;return setTogether(ds.addmate,v,1)}
+  if(ds.kr){const tid=ds.kr;snap();const k=S.sessions.find(s=>s.teams[0]===tid&&s.type==='kracht'&&s.link==='auto');
+    if(ds.f==='count'){if(+v===0){if(k)S.sessions=S.sessions.filter(s=>s!==k)}else if(k)k.count=+v;else S.sessions.push({id:uid('s'),teams:[tid],dur:60,type:'kracht',loc:S.halls.find(h=>h.kind==='kracht')?.loc||'',count:+v,link:'auto',mode:'voor'})}
+    else if(k&&ds.f==='los'){k.los=+v;if(!k.los)delete k.los}
+    else if(k)k.dur=+v;
+    return changed()}
+  if(ds.ti){const n=ds.ti;snap();S.trainerInfo=S.trainerInfo||{};const ti=S.trainerInfo[lc(n)]=S.trainerInfo[lc(n)]||{};ti[ds.f]=ds.f==='multi'?el.checked:ds.f==='note'?v:+v;return changed(ds.f==='note'?false:undefined)}
+  if(ds.tmd){const t=S.teams.find(x=>x.id===ds.tmd);snap();t.match=(t.match||[]).filter(d=>d!==+v);if(el.checked)t.match.push(+v);t.match.sort();if(!t.match.length)delete t.match;return changed()}
+  if(ds.tnd){const t=S.teams.find(x=>x.id===ds.tnd);snap();t.noDays=(t.noDays||[]).filter(d=>d!==+v);if(el.checked)t.noDays.push(+v);if(!t.noDays.length)delete t.noDays;return changed()}
+  if(ds.tiav){const n=ds.tiav;snap();S.trainerInfo=S.trainerInfo||{};const ti=S.trainerInfo[lc(n)]=S.trainerInfo[lc(n)]||{};ti.days=(ti.days||[]).filter(d=>d!==+v);if(!el.checked)ti.days.push(+v);return changed()}
+  if(ds.tidt){const n=ds.tidt;snap();S.trainerInfo=S.trainerInfo||{};const ti=S.trainerInfo[lc(n)]=S.trainerInfo[lc(n)]||{};ti.dt=ti.dt||{};const o=ti.dt[ds.d]=ti.dt[ds.d]||{};if(+v)o[ds.f]=+v;else delete o[ds.f];if(!Object.keys(o).length)delete ti.dt[ds.d];return changed()}
+  if(ds.tiday){const n=ds.tiday;snap();S.trainerInfo=S.trainerInfo||{};const ti=S.trainerInfo[lc(n)]=S.trainerInfo[lc(n)]||{};ti.days=(ti.days||[]).filter(d=>d!==+v);if(el.checked)ti.days.push(+v);return changed()}
+  if(ds.addtr){const t=S.teams.find(x=>x.id===ds.addtr),n=v.trim();if(!n)return;snap();const ex=trainerMap().find(x=>lc(x.name)===lc(n));const nm=ex?ex.name:n;if(!trKeys(t).some(x=>lc(x)===lc(nm)))setTr(t,[...trKeys(t),nm]);S.extraTrainers=(S.extraTrainers||[]).filter(x=>lc(x)!==lc(nm));return changed()}
+  if(ds.fix){const s=S.sessions.find(x=>x.id===ds.fix),k=+ds.k;snap();s.fix=s.fix||[];if(!s.fix[k])s.fix[k]={};const f=s.fix[k];
+    if(ds.f==='d'){if(v==='')s.fix[k]=null;else f.d=+v}else{if(v==='')delete f.t;else f.t=+v}
+    const ff=s.fix[k],key=s.id+'#'+k;
+    if(ff&&ff.d!=null){const i=ctx().byId.get(key);if(i&&i.opts.length){const cur=S.plan[key];const t=ff.t??(cur&&cur.d===ff.d?cur.t:Math.max(i.from,S.set.start));const pp=cur&&i.opts.some(o=>o.join()===cur.p.join())?cur.p:i.opts[0];S.plan[key]={d:ff.d,t,p:pp,pin:ff.t!=null}}}
+    else if(S.plan[key])S.plan[key].pin=false;
+    changed();return toast(ff&&ff.d!=null?'Ingesteld; de planner houdt dit aan':'De planner kiest nu zelf')}
+  if(ds.vname){const v=S.variants.find(x=>x.id===ds.vname);snap();v.name=el.value.trim()||v.name;return changed()}
+  if(ds.trn){const o=ds.trn,n=v.trim();if(!n||n===o)return render();snap();
+    S.teams.forEach(t=>setTr(t,trKeys(t).map(x=>lc(x)===lc(o)?n:x)));
+    S.extraTrainers=(S.extraTrainers||[]).map(x=>lc(x)===lc(o)?n:x);
+    S.accepted=S.accepted.map(k=>{const p=k.split('|');if(lc(p[0])===lc(o))p[0]=n;return p.join('|')});
+    if(S.trainerInfo&&S.trainerInfo[lc(o)]&&lc(o)!==lc(n)){S.trainerInfo[lc(n)]=S.trainerInfo[lc(o)];delete S.trainerInfo[lc(o)]}
+    if(lc(o)!==lc(n))S.teams.forEach(t=>{if(t.trN&&t.trN[lc(o)]!=null){t.trN[lc(n)]=t.trN[lc(o)];delete t.trN[lc(o)]}});
+    if(selTr&&lc(selTr)===lc(o))selTr=n;
+    return changed()}
+  if(ds.t){const t=S.teams.find(x=>x.id===ds.t);snap();
+    if(ds.f==='cat'){t.cat=v;if(CATS[v]){t.from=CATS[v][0];t.to=CATS[v][1]}return changed()}
+    if(ds.f==='from'||ds.f==='to'||ds.f==='rest')t[ds.f]=+v;else t[ds.f]=ds.f==='name'?(v.trim()||t.name):v;
+    return changed(ds.f==='name'?undefined:false)}
+  if(ds.s){const s=S.sessions.find(x=>x.id===ds.s);snap();
+    if(ds.f==='count'||ds.f==='dur'){s[ds.f]=+v;if(ds.f==='dur'&&s.full>=s.dur)setFull(s,'');if(ds.f==='dur'&&s.nb>s.dur)s.nb=s.dur}else if(ds.f==='link'){s.link=v||null;if(s.mode==='tegelijk')s.mode='voor'}else if(ds.f==='sync'){if(v){s.link=v;s.mode='tegelijk'}else if(s.mode==='tegelijk'){s.link=null;s.mode='voor'}}else if(ds.f==='full')setFull(s,v);else if(ds.f==='nb')setNb(s,v);else if(ds.f==='flex'){if(v)s.flex=true;else delete s.flex}else if(ds.f==='fullReq'){if(v)s.fullReq=v;else delete s.fullReq}else s[ds.f]=v;
+    if(ds.f==='type'||ds.f==='loc'||ds.f==='flex'){Object.keys(S.plan).filter(k=>k.startsWith(s.id+'#')).forEach(k=>{const ok=unitSets(s).some(o=>o.join('+')===S.plan[k].p.join('+'));if(!ok)delete S.plan[k]})}
+    return changed(ds.f==='link'||ds.f==='sync'||ds.f==='count'||ds.f==='type'||ds.f==='loc'||ds.f==='full'||ds.f==='nb'||ds.f==='flex'||ds.f==='apartType'||ds.f==='restType'||ds.f==='fullReq'||ds.f==='dur'?undefined:false)}
+  if(ds.nw){const t=S.teams.find(x=>x.id===ds.nw);snap();t.notWith=(t.notWith||[]).filter(x=>x!==v);if(el.checked)t.notWith.push(v);return changed()}
+  if(ds.togn)return setTogether(ds.togn,ds.u,+v);
+  if(ds.tog){const tid=ds.tog,u=S.teams.find(x=>x.id===v);snap();const zs=S.sessions.filter(x=>x.teams[0]===tid&&x.type!=='kracht');
+    zs.forEach(x=>{x.teams=x.teams.filter(y=>y!==v);if(el.checked)x.teams.push(v)});changed();
+    const ownU=S.sessions.filter(x=>x.teams[0]===v&&x.type!=='kracht').reduce((n,x)=>n+x.count,0);
+    if(el.checked&&ownU)toast(`${u.name} traint nu mee met ${S.teams.find(x=>x.id===tid).name}. Let op: ${u.name} heeft ook nog ${ownU} eigen training${ownU>1?'en':''}.`,['Eigen trainingen verwijderen',()=>{snap();S.sessions=S.sessions.filter(x=>!(x.teams[0]===v&&x.type!=='kracht'&&x.teams.length===1));changed()}]);
+    return}
+  if(ds.apt){const s=S.sessions.find(x=>x.id===ds.apt);snap();s.apart=(s.apart||[]).filter(x=>x!==v);if(el.checked)s.apart.push(v);if(!s.apart.length){delete s.apart;delete s.out;Object.keys(S.plan).filter(k=>k.startsWith(s.id+'#')&&k.includes('~')).forEach(k=>delete S.plan[k])}return changed()}
+  if(ds.jt){const s=S.sessions.find(x=>x.id===ds.jt);snap();const had=s.teams.includes(v);s.teams=s.teams.filter(x=>x!==v);if(el.checked)s.teams.push(v);
+    const d=el.checked&&!had?s.count:!el.checked&&had?-s.count:0;const mv=d?adjustOwn(v,d,s):0;changed();const u=C.tmap.get(v);
+    if(mv)toast(mv<0?`${u.name} traint mee; dat telt als training, dus ${u.name} heeft ${-mv} eigen training${mv===-1?'':'en'} minder.`:`${u.name} heeft er ${mv} eigen training${mv===1?'':'en'} bij terug gekregen.`,['Ongedaan maken',undo]);return}
+  if(ds.h){const h=S.halls.find(x=>x.id===ds.h);snap();
+    if(ds.f==='groups'){h.groups=v.split(',').map(x=>x.split('+').map(n=>(h.parts.find(p=>p.name===n.trim())||{}).id).filter(Boolean)).filter(x=>x.length>1).map((ps,i)=>({name:String(i+1),parts:ps}))}
+    else if(ds.f==='parts'){const names=v.split(',').map(x=>x.trim()).filter(Boolean);h.parts=names.map(n=>h.parts.find(p=>p.name===n)||{id:uid('p'),name:n})}
+    else if(ds.f==='cap')h.cap=+v;else if(ds.f==='loc'){const old=h.loc;h.loc=v;if(v&&!S.halls.some(x=>x.loc===old))S.sessions.forEach(x=>{if(x.loc===old)x.loc=v})}else h[ds.f]=v;
+    return changed()}
+  if(ds.set){snap();S.set[ds.set]=+v;return changed()}
+});
+app.addEventListener('input',e=>{if(e.target.id!=='i-q')return;tq=e.target.value;const q=tq.toLowerCase();document.querySelectorAll('.li[data-sel],tr[data-row]').forEach(d=>{const t=C.tmap.get(d.dataset.sel||d.dataset.row);if(t)d.hidden=!!q&&!t.name.toLowerCase().includes(q)})});
+// availability painting
+let paint=null;
+app.addEventListener('pointerdown',e=>{const td=e.target.closest('td.av');if(!td)return;e.preventDefault();snap();paint=!td.classList.contains('x');tog(td)});
+app.addEventListener('pointerover',e=>{if(paint===null)return;const td=e.target.closest('td.av');if(td)tog(td)});
+addEventListener('pointerup',()=>{if(paint!==null){paint=null;changed(false)}});
+function tog(td){const k=td.dataset.k,has=S.blocked.includes(k);if(paint&&!has)S.blocked.push(k);if(!paint&&has)S.blocked=S.blocked.filter(x=>x!==k);td.classList.toggle('x',paint)}
+app.addEventListener('pointermove',e=>{if(paint===null||e.pointerType==='mouse')return;const el=document.elementFromPoint(e.clientX,e.clientY);const td=el&&el.closest&&el.closest('td.av');if(td)tog(td)});
+
+render();
+}
+</script>
+</body>
+</html>
