@@ -346,6 +346,7 @@ let S,dirty=false;
   S=emb||seed();
   try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d&&d.at>(S.savedAt||0)&&d.state){S=d.state;dirty=true}}catch(e){}
 }
+function migrate(){
 S.sessions.forEach(s=>{if(s.type==='kracht'&&s.link&&s.link!=='auto'&&s.mode==='voor')s.link='auto'});
 if(!S.migr2){
   const h1=S.halls.find(h=>h.parts.length===2&&h.parts[0].id==='1a'&&h.parts[1].id==='1b'),h2=S.halls.find(h=>h.parts.length===2&&h.parts[0].id==='2a'&&h.parts[1].id==='2b');
@@ -360,6 +361,8 @@ if(!S.migr3){S.teams.forEach(t=>{if(t.cat)return;const n=t.name.trim(),c=/^kab|^
 {const sm=new Map(S.sessions.map(x=>[x.id,x]));for(const [k,v] of Object.entries(S.plan)){if(!v.pin)continue;const [id,n]=k.split('#'),x=sm.get(id);if(!x)continue;x.fix=x.fix||[];if(!x.fix[+n]||x.fix[+n].d==null)x.fix[+n]={d:v.d,t:v.t}}}
 {const seen=new Map();S.sessions=S.sessions.filter(x=>{if(x.type!=='kracht')return true;x.link='auto';x.mode='voor';delete x.fix;const key=x.teams.join('+')+'|'+x.dur,o=seen.get(key);
   if(o){const base=o.count;Object.keys(S.plan).filter(k=>k.startsWith(x.id+'#')).forEach(k=>{S.plan[o.id+'#'+(base+(+k.split('#')[1]))]=S.plan[k];delete S.plan[k]});o.count=Math.min(5,o.count+x.count);return false}seen.set(key,x);return true})}
+}
+migrate();
 let hist=[],fut=[];
 function snap(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();fut=[]}
 let ver=0;
@@ -367,7 +370,9 @@ function changed(full){dirty=true;ver++;try{localStorage.setItem(LS,JSON.stringi
 function undo(){if(!hist.length)return toast('Niets om ongedaan te maken');fut.push(JSON.stringify(S));S=JSON.parse(hist.pop());changed()}
 
 const ART=window.claude&&claude.use?claude.use('artifact').catch(()=>null):Promise.resolve(null);
-const DLP=window.claude&&claude.use?claude.use('downloads').catch(()=>null):Promise.resolve(null);
+const INCLAUDE=!!(window.claude&&claude.use);
+const LOCALDL={async save({filename,data}){const b=new Blob([data],{type:/\.json$/.test(filename)?'application/json':/\.csv$/.test(filename)?'text/csv':'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}};
+const DLP=INCLAUDE?claude.use('downloads').catch(()=>null):Promise.resolve(LOCALDL);
 
 // ---------- model ----------
 const DOWN={heel:'half',half:'kwart',derde:'kwart'};
@@ -670,7 +675,7 @@ const fixTxt=s=>(s.fix||[]).slice(0,s.count).map(f=>f&&f.d!=null?DS[f.d]+(f.t!=n
 const timeOpts=(sel,from,to)=>{let h='';for(let t=from;t<=to;t+=30)h+=`<option value="${t}"${t===sel?' selected':''}>${tm(t)}</option>`;return h};
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`;
 const locs=()=>[...new Set(S.halls.map(h=>h.loc))];
-const IC={cal:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+const IC={open:'<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>',cal:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
 teams:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.1c2.6.4 4.5 2.7 4.5 5.9"/>',
 person:'<circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 21c0-4.1 3.4-7.2 7.5-7.2s7.5 3.1 7.5 7.2"/>',
 court:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.6"/><path d="M2.5 9.5h2a2.5 2.5 0 0 1 0 5h-2M21.5 9.5h-2a2.5 2.5 0 0 0 0 5h2"/>',
@@ -717,6 +722,7 @@ function bar(){
   return `<header class="hdr" id="bar"><div class="ttl"><h1>${T[1]}</h1><div class="st">${esc(SUB[tab]())}</div></div>
   <div class="acts"><button class="ib" id="b-reset" title="Opnieuw beginnen" aria-label="Opnieuw beginnen">${ic('reset')}</button>
   <button class="ib" id="b-undo" title="Ongedaan maken (Ctrl+Z)" aria-label="Ongedaan maken">${ic('undo')}</button>
+  <button id="b-file" title="Opslaan als bestand of een bestand openen" aria-label="Bestand">${ic('open')}<span class="l">Bestand</span></button>
   <button id="b-exp" title="Exporteren" aria-label="Exporteren">${ic('share')}<span class="l">Exporteren</span></button>
   <button id="b-save" title="${dirty?'Wijzigingen opslaan':'Alles is opgeslagen'}" aria-label="${dirty?'Opslaan':'Opgeslagen'}">${ic(dirty?'save':'done')}<span class="l">${dirty?'Opslaan':'Opgeslagen'}</span></button>
   <button class="pri" id="b-solve">${ic('spark')}<span class="l">Automatisch indelen</span><span class="m">Indelen</span></button></div></header>`;
@@ -1276,6 +1282,30 @@ async function openExport(){
   $('#x-copy').onclick=()=>copy(tableData().rows);$('#x-tcopy').onclick=()=>copy(teamData());$('#x-close').onclick=closeModal;
 }
 
+// ---------- bestand ----------
+const fname=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `zaalplanner-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.json`};
+async function saveFile(){
+  const dl=await DLP;if(!dl)return toast('Downloaden kan in deze weergave niet');
+  S.savedAt=Date.now();
+  try{await dl.save({filename:fname(),data:JSON.stringify({app:'zaalplanner',versie:1,opgeslagen:new Date().toISOString(),state:S},null,1)});if(!INCLAUDE){dirty=false;render()}toast('Bestand opgeslagen in je downloads')}
+  catch(e){toast(e&&e.code==='declined'?'Opslaan geannuleerd':'Opslaan lukte niet: '+(e&&e.message||e))}
+}
+function loadFileText(txt,name){
+  let j;try{j=JSON.parse(txt)}catch(e){return toast('Dit bestand kan ik niet lezen')}
+  const st=j&&j.state?j.state:j;
+  if(!st||!Array.isArray(st.teams)||!Array.isArray(st.sessions)||!Array.isArray(st.halls)||!st.set)return toast('Dit is geen bestand van de zaalplanner');
+  snap();S=st;S.plan=S.plan||{};S.blocked=S.blocked||[];migrate();selTeam=null;selTr=null;changed();
+  toast(`${name} geopend: ${S.teams.length} teams`,['Ongedaan maken',undo]);
+}
+function openFile(){
+  modal(`<h3>Bestand</h3><p class="hint">Bewaar de hele planner als bestand op je computer: teams, trainingen, trainers, zalen, beschikbaarheid, voorkeuren, het rooster en je varianten. Later open je dat bestand weer om verder te werken.${INCLAUDE?'':' Op deze website is dit de manier om je werk te bewaren; de browser onthoudt alleen je laatste wijzigingen.'}</p>
+  <div class="opts"><button class="pri" id="f-save">${ic('save')}Opslaan als bestand</button><button id="f-open">${ic('open')}Bestand openen</button></div><input type="file" id="f-in" accept=".json,application/json" hidden>
+  <div class="dacts"><button class="plain" id="f-close">Sluiten</button></div>`);
+  $('#f-close').onclick=closeModal;$('#f-save').onclick=()=>{closeModal();saveFile()};
+  $('#f-open').onclick=()=>{if(dirty&&!openWarned){openWarned=true;toast('Let op: openen vervangt je huidige planner. Sla die eerst op als je hem wilt houden, of druk nog een keer op Bestand openen.');return}$('#f-in').click()};
+  $('#f-in').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{closeModal();loadFileText(String(r.result),f.name)};r.onerror=()=>toast('Lezen lukte niet');r.readAsText(f)};
+}
+let openWarned=false;
 // ---------- save ----------
 function buildDoc(){
   const json=JSON.stringify(S).replace(/</g,'\\u003c');
@@ -1284,7 +1314,7 @@ function buildDoc(){
 }
 async function save(){
   const a=await Promise.race([ART,new Promise(r=>setTimeout(()=>r(null),8000))]);
-  if(!a){toast('Opslaan kan hier niet; je wijzigingen staan alleen in deze browser');return}
+  if(!a){return saveFile()}
   S.savedAt=Date.now();
   try{await a.publish(buildDoc());dirty=false;try{localStorage.removeItem(LS)}catch(e){}toast('Opgeslagen')}
   catch(e){const c=e&&e.code;toast(c==='not_writer'||c==='not_granted'?'Je kunt dit rooster alleen bekijken':c==='conflict'?'Iemand anders sloeg tegelijk op; de pagina laadt opnieuw':'Opslaan lukte niet: '+(e&&e.message||c||e))}
@@ -1301,6 +1331,7 @@ app.addEventListener('click',e=>{
   if(el.id==='b-solve')return openSolve();
   if(el.id==='b-reset')return openReset();
   if(el.id==='b-exp')return openExport();
+  if(el.id==='b-file')return openFile();
   if(ds.id&&!el.closest('#dlg'))return openEdit(ds.id);
   if(el.id==='b-addteam'){snap();const id=uid('t'),cols=['#ff9f0a','#34c759','#5ac8fa','#af52de','#ff2d55','#ffcc00','#5856d6','#64d2ff'];S.teams.push({id,name:'Nieuw team',color:cols[S.teams.length%cols.length],from:S.set.start,to:S.set.end,rest:1,trainers:'',notWith:[]});S.sessions.push({id:uid('s'),teams:[id],dur:60,type:'half',loc:'',count:2,link:null,mode:'voor'});selTeam=id;teamView='detail';tq='';changed();pick();const n=$('input[data-f="name"]');if(n){n.focus();n.select()}return}
   if(ds.sel){selTeam=ds.sel;if(ds.go||tab!=='teams'){teamView='detail'}if(tab!=='teams'){location.hash='teams';return}render();return pick()}

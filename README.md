@@ -10,4 +10,8 @@ Webapp die automatisch de zaalindeling en het trainingsrooster van de handbalclu
 
 Open `index.html` in een browser. De app is één bestand zonder installatie.
 
-De echte clubgegevens staan niet in deze repository. Die worden bewaard in de online versie op claude.ai; daar werkt ook de knop Opslaan. Buiten claude.ai bewaart de app wijzigingen alleen lokaal in de browser.
+De echte clubgegevens staan niet in deze repository.
+
+## Je werk bewaren
+
+Via de knop **Bestand** (of **Opslaan**) download je de hele planner als `.json`-bestand: teams, trainingen, trainers, zalen, beschikbaarheid, voorkeuren, het rooster en de varianten. Met **Bestand → Bestand openen** laad je zo'n bestand later weer in. De browser onthoudt daarnaast je laatste wijzigingen, maar dat is geen vervanging voor een bestand.
